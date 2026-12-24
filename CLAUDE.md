@@ -8,6 +8,10 @@
 
 改完直接用瀏覽器開 `index.html` 就能測。
 
+## videos/ 資料夾
+
+`videos/` 是另一個獨立網頁「國中課程線上影片合輯」，網址 https://jummychang-juju.github.io/study-progress/videos/ 。裡面的檔案是程式產生的，不要手改，會被下次更新蓋掉。
+
 ## 部署（重要）
 
 網站是 https://jummychang-juju.github.io/study-progress/ ，GitHub Pages 從 `main` 分支的根目錄發布。
