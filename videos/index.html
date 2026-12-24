@@ -203,4 +203,7 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({s:st.s,q:st.q}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
 }
 </script>
+<script>(()=>{let t=0;const at=Date.parse(document.lastModified);const go=()=>{if(document.hidden){t=Date.now();return}
+if(!t||Date.now()-t<18e5)return;fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>{const m=Date.parse(r.headers.get('last-modified'));if(r.ok&&m>at+1e3)location.reload()}).catch(()=>{})};
+document.addEventListener('visibilitychange',go)})()</script>
 </body></html>
