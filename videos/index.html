@@ -355,7 +355,7 @@ function find(k,u){const w=has(k)&&k===cur&&where(k,u);if(!w)return;$('secs').hi
  (a.closest('li')||a).scrollIntoView({block:'center'});a.focus({preventScroll:true})}
 const gone=new Map();  // 剛取消的，馬上再按一次可以原樣放回來
 const refresh=()=>{if(cur==='set')return;if(cur==='stars'||cur==='done')finCount();else if(cur)state(cur);else home()};
-// ---- 這次段考要看：照科目排，可以複製貼給孩子，考完一次清掉 ----
+// ---- 這次段考要看：照科目排，可以複製貼給學生，考完一次清掉 ----
 const paint=()=>{for(const b of document.querySelectorAll('[data-star]'))b.setAttribute('aria-pressed',stars.has(b.dataset.star))};
 const bySub=()=>{const G=new Map(names.map(n=>[n,[]]));for(const x of stars.values()){const s=G.has(x.s)?x.s:'其他';if(!G.has(s))G.set(s,[]);G.get(s).push(x)}return [...G].filter(g=>g[1].length)};
 const starText=()=>(kids.n>1?whose():'')+'這次段考要看'+(opt.e&&daysTo(opt.e)>=0?`（${ed(opt.e)} 開始考）`:'')+'\n'+bySub().map(([s,L])=>`\n【${s}】\n`+L.map(x=>`${x.n}（${x.w}）\n${url(x.u)}`).join('\n')).join('\n');
@@ -389,7 +389,7 @@ function donePage(){const el=$('one');delete el.dataset.k;const G=new Map();for(
 <p style="margin-top:18px">${wrote?'日期可以改，再按一次圓圈就會拿掉。只存在這台裝置。':'這個瀏覽器不能存日期，關掉就會不見。'}</p></div>`;week=inWeek(0).length||!inWeek(1).length?0:1;weekBox()}
 function starPage(){const el=$('one');delete el.dataset.k;
  el.innerHTML=`<div class="bar c3"><div class="w"><a href="#">‹ 首頁</a></div>${barTabs()}</div><div class="hero c3"><div class="w"><h1>這次段考要看</h1><p id="sum"></p><div id="exam"></div></div></div>
-<div class="w res"><div id="acts" class="acts">${give('孩子')}<button id="copy"${give('')?'':' class="btn"'}>複製清單</button><button id="wipe">考完了，全部清掉</button></div><div id="say" aria-live="polite"></div>
+<div class="w res"><div id="acts" class="acts">${give('學生')}<button id="copy"${give('')?'':' class="btn"'}>複製清單</button><button id="wipe">考完了，全部清掉</button></div><div id="say" aria-live="polite"></div>
 ${stars.size?bySub().map(([s,L])=>`<h2>${esc(s)}</h2><ul>${L.map(x=>item(x)).join('')}</ul>`).join(''):'<p>打開一位老師的清單，按影片右邊的星星，就會收到這裡，照科目排好。</p>'}
 <p style="margin-top:18px">${kept?'看完一支，就按左邊的圓圈記下日期。星星和日期都只存在這台裝置，要用別台手機看，就把清單傳過去。':'這個瀏覽器不能存星星，關掉就會不見。'}</p><div id="log"></div></div>`;
  starNote();exam();let sure=0;sender(starText,'複製好了。打開 LINE，在對話框貼上，再送出。');
