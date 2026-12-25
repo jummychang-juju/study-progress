@@ -46,6 +46,11 @@ a{color:var(--link)}
 .cards .last{min-height:44px;display:flex;align-items:center;gap:8px;margin:0 16px;border-top:1px solid var(--line);color:var(--link);font-size:15px}.last span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.last::after,.mine::after{content:"";flex:none;width:8px;height:8px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-right:3px}
 .fav{margin-bottom:22px}.fav .cards b{font-size:18px}.fav .cards .m{padding-block:13px 12px}.band .fav p{margin:0;font-size:15px}.band .fav .cards+p{margin-top:8px}
 .mine{display:flex;align-items:center;gap:12px;max-width:620px;min-height:64px;margin:0 0 14px;padding:10px 14px;border-radius:12px;background:var(--note);color:var(--ink);text-decoration:none}.mine span{flex:1}.mine b{display:block;font-size:14px;line-height:1.4}.mine i{font-style:normal;font-weight:700;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.4}.mine small{display:block;font-size:14px;color:var(--dim)}
+.dict{max-width:620px;margin:0 0 14px;padding:10px 12px 10px;border-radius:12px;background:var(--note)}.dict h2{font-size:15px;margin-bottom:8px}.dict>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+.dict a,.dict button{display:block;border:0;background:none;padding:0;color:inherit;text-decoration:none;text-align:center}.dict small{display:block;font-size:13px;line-height:1.3;margin-top:5px}
+.bk{position:relative;display:grid;place-items:center;height:60px;padding:0 3px 9px 7px;border-radius:4px 6px 6px 4px;background:linear-gradient(90deg,#0003 0 5px,#fff4 5px 6px,transparent 6px),linear-gradient(0deg,var(--c) 0 2px,#fff 2px 4px,#d9d4c6 4px 5px,#fff 5px 7px,#d9d4c6 7px 8px,#fff 8px 10px,var(--c) 10px);color:var(--on);box-shadow:0 1px 2px #0004}
+.bk .t{font-size:17px;line-height:1.2;letter-spacing:0}.bk i{position:absolute;right:7px;top:-3px;width:8px;height:19px;background:var(--love);box-shadow:0 0 0 1px #fff;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+.dict button .bk{opacity:.38}.dict button small{color:var(--dim)}
 .keep{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:10px;padding:0 16px 0 12px;border:2px solid currentColor;border-radius:10px;background:none;font-weight:700}.keep[aria-pressed=true]{background:#fff;color:var(--love);border-color:#fff}
 .here{background:var(--note);box-shadow:-8px 0 0 var(--note),8px 0 0 var(--note);scroll-margin:80px}.here::before{content:"上次看到這裡";display:block;flex:0 0 100%;font-size:13px;font-weight:700;padding-top:6px}
 .cards b{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:20px;line-height:1.3}
@@ -221,8 +226,11 @@ function where(k,u){const t=V[k],S=t.secs.map((s,i)=>[s,i]);
   if(n)return {i,n,d:c?c[2]:b[3],p:!x.h?s.h:x.h.startsWith(s.h)?x.h:s.h+'・'+x.h}}
  return null}
 const un=h=>{for(const c in PRE)if(h.startsWith(PRE[c]))return c+':'+h.slice(PRE[c].length);return h};
-function mine(){let k=null;for(const x in my.l)if(has(x)&&(!k||my.l[x].t>my.l[k].t))k=x;const x=k&&my.l[k],t=k&&V[k];
- $('mine').innerHTML=x?`<a class="mine" href="#${k}" data-go="${esc(x.u)}"><span><b>上次看到</b><i>${esc(x.n)}</i><small>${esc(t.n+(t.multi?`（${t.sub}）`:''))}・${day(x.t)}</small></span></a>`:'';
+// 上次看到：一科一本小字典，按了回到那一科上次那一支；還沒看過的科目按了去選老師。最近看的那本夾著書籤
+function mine(){const B=[...names,EXAM].map(s=>{let k=null;for(const x in my.l)if(has(x)&&(V[x].exam?EXAM:V[x].sub)===s&&(!k||my.l[x].t>my.l[k].t))k=x;return [s,k,k&&my.l[k]]}),any=B.some(b=>b[1]),top=Math.max(...B.map(b=>b[1]?b[2].t:0));
+ const short=t=>{const w=day(t);if(w.length<3)return w;const d=new Date(t);return d.getMonth()+1+'/'+d.getDate()};
+ $('mine').innerHTML=any||kids.n>1?`<section class="dict"><h2>${kids.n>1?esc(kidName(kids.now)):''}上次看到</h2><div>${B.map(([s,k,x])=>{const b=`<span class="bk ${color(s)}">${x&&x.t===top?'<i></i>':''}<b class="t">${esc(s)}</b></span>`;
+  return x?`<a href="#${k}" data-go="${esc(x.u)}" aria-label="${esc(`${s}，上次看到：${x.n}，${V[k].n}，${day(x.t)}`)}">${b}<small>${short(x.t)}</small></a>`:`<button data-pick="${esc(s)}" aria-label="${esc(s)}，還沒看，去選老師">${b}<small>還沒看</small></button>`}).join('')}</div></section>`:'';
  $('mine').innerHTML+=`<a class="mine star" href="#stars">${S5}<span><i>這次段考要看${stars.size?`，${stars.size} 支`:''}</i><small>${stars.size?`看完 ${seen()} 支`:'按影片旁邊的星星，就會收在這裡'}</small></span></a>`}
 const seen=()=>[...stars.keys()].filter(u=>fins.has(u)).length;
 const favs=()=>{const F=my.f.filter(k=>has(k)&&V[k].sub===st.s&&!V[k].exam&&!V[k].pick).map(k=>V[k]);
@@ -242,6 +250,7 @@ function home(){
   +(own.length?`<h2 class="also">${esc(st.s)}老師</h2><ul class="cards">${own.map(k=>card(V[k])).join('')}</ul>`:'')
   +(D.extra[st.s]||[]).map(p=>`<p>${inl(p)}</p>`).join('');
 }
+$('mine').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(b){st.s=b.dataset.pick;keep();home();$('shelf').scrollIntoView()}});
 $('shelf').onclick=e=>{const b=e.target.closest('button');if(b){st.s=b.dataset.s;keep();home()}};
 // ---- 搜尋 ----
 const fix=s=>s.normalize('NFKC').toLowerCase().replace(/臺/g,'台').replace(/[\s・，、：:（）()〈〉《》「」【】]+/g,'');
