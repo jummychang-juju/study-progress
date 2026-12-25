@@ -332,8 +332,15 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({s:st.s,q:st.q}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
 }
 </script>
-<script>(()=>{let t=0;const at=Date.parse(document.lastModified);const go=()=>{if(document.hidden){t=Date.now();return}
-if(!t||Date.now()-t<18e5)return;fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>{const m=Date.parse(r.headers.get('last-modified'));if(r.ok&&m>at+1e3)location.reload()}).catch(()=>{})};
+<script>(()=>{const at=Date.parse(document.lastModified),S=sessionStorage,Q=(s,r=document)=>[...r.querySelectorAll(s)],T=e=>e.firstElementChild.textContent;let t=0,busy=0;
+const put=()=>S.setItem('jhv-back',JSON.stringify({h:location.hash,y:scrollY,o:Q('#secs .sec').filter(d=>d.open).map(d=>[T(d),Q('.sub',d).filter(x=>x.open).map(T)]),q:document.getElementById('q1')?.value||''}));
+const check=()=>{if(busy)return;busy=1;fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>{const m=Date.parse(r.headers.get('last-modified'));
+if(!r.ok||!(m>at+1e3)||S.getItem('jhv-new')===String(m))return;return fetch(location.pathname+location.search,{cache:'reload'}).then(x=>{if(!x.ok)return;S.setItem('jhv-new',m);put();location.reload()})}).catch(()=>{}).then(()=>{busy=0})};
+const go=()=>{if(document.hidden){t=Date.now();return}if(t&&Date.now()-t>6e4)check()};
+try{const b=JSON.parse(S.getItem('jhv-back')||'null');S.removeItem('jhv-back');if(b&&b.h===location.hash){for(const d of Q('#secs .sec')){const w=b.o.find(x=>x[0]===T(d));if(!!w!==d.open)d.firstElementChild.click();if(w)for(const u of Q('.sub',d))if(w[1].includes(T(u))&&!u.open)u.firstElementChild.click()}
+const i=document.getElementById('q1');if(i&&b.q){i.value=b.q;i.dispatchEvent(new Event('input'))}
+const y=()=>scrollTo(0,b.y);y();setTimeout(y,200)}}catch(e){}
+check();addEventListener('pageshow',e=>{if(e.persisted)check()});
 document.addEventListener('visibilitychange',go);
 // 從桌面圖示打開就不用再教；從 LINE 打開先帶去瀏覽器；?add=1 直接攤開步驟；Android 的 Chrome 可以一鍵安裝
 const $=i=>document.getElementById(i),d=$('add');if(navigator.standalone)d.hidden=true;$('inapp').hidden=!/ Line\//.test(navigator.userAgent);if(/[?&]add=1/.test(location.search))d.open=true;
