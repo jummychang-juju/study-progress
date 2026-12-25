@@ -376,7 +376,7 @@ let week=0;
 const weekDays=w=>{const d=new Date(),z=n=>String(n).padStart(2,'0'),f=x=>`${x.getFullYear()}-${z(x.getMonth()+1)}-${z(x.getDate())}`,at=n=>f(new Date(d.getFullYear(),d.getMonth(),d.getDate()-(d.getDay()+6)%7-7*w+n));return [at(0),at(6)]};
 const inWeek=w=>{const [a,b]=weekDays(w);return [...fins.values()].filter(x=>x.day>=a&&x.day<=b).sort((x,y)=>x.day<y.day?-1:x.day>y.day?1:(x.t||0)-(y.t||0))};
 const bySub2=L=>[...names,'其他'].map(s=>[s,L.filter(x=>s==='其他'?!names.includes(x.s):x.s===s)]).filter(g=>g[1].length);
-const total=L=>{const m=L.reduce((a,x)=>a+(mins(x.u,x.d)||0),0),h=Math.floor(m/60);return m?(h?h+' 小時':'')+(m%60?(h?' ':'')+m%60+' 分':''):''};
+const total=L=>{const m=L.reduce((a,x)=>a+(mins(x.u,x.d)||0),0),h=Math.floor(m/60),o=L.filter(x=>mins(x.u,x.d)===null).length;return m?(h?h+' 小時':'')+(m%60?(h?' ':'')+m%60+' 分':'')+(o?`（另有 ${o} 支沒寫片長）`:''):''};
 const weekText=()=>{const L=inWeek(week),[a,b]=weekDays(week);return `${kids.n>1?kidName(kids.now):''}${week?'上週':'這週'}看完 ${L.length} 支影片（${md(a)} 到 ${md(b)}）\n`+bySub2(L).map(([s,G])=>`\n【${s}】\n`+G.map(x=>`・${x.n}（${x.w}），${md(x.day)}`).join('\n')).join('\n')+(total(L)?`\n\n影片長度加起來約 ${total(L)}。`:'')};
 function weekBox(){const e=$('wk');if(!e)return;const L=inWeek(week);
  e.innerHTML=`<div class="seg" role="group" aria-label="哪一週">${['這週','上週'].map((x,i)=>`<button data-week="${i}" aria-pressed="${i===week}">${x}</button>`).join('')}</div><p>${L.length?`看完 ${L.length} 支${total(L)?`，影片長度加起來約 ${total(L)}`:''}。${bySub2(L).map(([s,G])=>`${s} ${G.length}`).join('、')}。`:'還沒有標看完的影片。'}</p><div class="acts"${L.length?'':' hidden'}>${give('家人')}<button id="copy"${give('')?'':' class="btn"'}>複製</button></div><div id="say" aria-live="polite"></div>`;
