@@ -290,7 +290,7 @@ function starPage(){const el=$('one');delete el.dataset.k;
  el.innerHTML=`<div class="bar c3"><div class="w"><a href="#">‹ 首頁</a></div></div><div class="hero c3"><div class="w"><h1>這次段考要看</h1><p id="sum"></p></div></div>
 <div class="w res"><div id="acts" class="acts"><button class="btn" id="copy">複製清單，貼給孩子</button><button id="wipe">考完了，全部清掉</button></div><div id="say" aria-live="polite"></div>
 ${stars.size?bySub().map(([s,L])=>`<h2>${esc(s)}</h2><ul>${L.map(x=>`<li class="v" data-k="${esc(x.k)}" data-u="${esc(x.u)}">${A(x.u,`<span>${tag(x.u)}${esc(x.n)}<em class="done" hidden>打開過了</em></span>${x.d?`<small>${esc(x.d)}</small>`:''}`)}${star(x.u,x.n)}${has(x.k)?`<a class="at" href="#${x.k}" data-go="${esc(x.u)}">${esc(x.w+'・'+x.p)}</a>`:''}</li>`).join('')}</ul>`).join(''):'<p>打開一位老師的清單，按影片右邊的星星，就會收到這裡，照科目排好。</p>'}
-<p style="margin-top:18px">${kept?'星星只存在這台裝置。孩子用自己的手機看的話，按「複製清單」貼給他。':'這個瀏覽器不能存星星，關掉就會不見。'}</p></div>`;
+<p style="margin-top:18px">${kept?'星星只存在這台裝置。孩子要用自己的手機看，就按「複製清單」貼過去。':'這個瀏覽器不能存星星，關掉就會不見。'}</p></div>`;
  starNote();const say=$('say');let sure=0;
  $('copy').onclick=async()=>{const t=starText();try{await navigator.clipboard.writeText(t);say.textContent='複製好了，到 LINE 貼上就可以。'}catch(e){say.innerHTML='<p>按住下面的字，全選再複製。</p><textarea readonly></textarea>';const a=say.lastElementChild;a.value=t;a.focus();a.select()}};
  $('wipe').onclick=e=>{const b=e.currentTarget;if(!sure){sure=1;b.textContent=`確定清掉 ${stars.size} 支`;setTimeout(()=>{if(sure){sure=0;b.textContent='考完了，全部清掉'}},5000);return}sure=0;saveStars(()=>stars.clear());starPage()}}
