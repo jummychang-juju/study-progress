@@ -72,7 +72,7 @@ summary h2,summary h3{flex:1}summary span{color:var(--dim);font-size:14px;flex:n
 .sub>.body{padding:0 12px 8px}
 .body>h3{font-size:17px;margin:16px 0 4px}.body>h4{font-size:16px;margin:14px 0 2px}
 .v{display:flex;flex-wrap:wrap;align-items:center;border-bottom:1px solid var(--line)}
-.v a{flex:1;display:flex;gap:12px;align-items:baseline;justify-content:space-between;min-height:46px;padding:10px 0;text-decoration:none}
+.v a{flex:1 1 calc(100% - 40px);display:flex;gap:12px;align-items:baseline;justify-content:space-between;min-height:46px;padding:10px 0;text-decoration:none}
 .st{flex:none;width:44px;height:44px;margin-right:-10px;border:0;background:none;padding:0;display:grid;place-items:center;color:#8a8f9b;border-radius:10px}.st svg,.star svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.st[aria-pressed=true],.star{color:#a87400}.st[aria-pressed=true] svg,.star svg{fill:#ffc31f!important}
 .gi{display:inline-flex;align-items:center}.gi .st{margin:0 4px 0 -4px}
 .v .at{flex:0 0 100%;min-height:40px;padding:0 0 8px;font-size:14px;color:var(--dim);align-items:center;justify-content:flex-start;gap:6px}.at::after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg)}
@@ -269,7 +269,7 @@ let fillSec;
 function mark(){const k=onePage(),x=k&&lastOf(k);for(const e of document.querySelectorAll('#secs .here'))e.classList.remove('here');
  if(x)for(const a of document.querySelectorAll('#secs a[target]'))if(un(a.getAttribute('href'))===x.u)a.closest('li')?.classList.add('here')}
 const onePage=()=>$('one').dataset.k||'';
-const cnt5=()=>{const e=document.querySelector('#one .cnt');if(e)e.textContent=stars.size?`★ 這次段考 ${stars.size}`:''};
+const cnt5=()=>{const e=document.querySelector('#one .cnt');if(e){e.hidden=!stars.size;e.textContent=`★ 這次段考 ${stars.size}`}};
 function state(k){$('one').dataset.k=k;cnt5();const b=document.querySelector('#one .keep'),x=lastOf(k),on=my.f.includes(k);
  if(b){b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?`已收在我的${V[k].sub}收藏`:'收藏這位老師'}
  $('cont').innerHTML=x?`<a class="mine" style="margin:14px 0 0" href="#${k}" data-go="${esc(x.u)}"><span><b>上次看到</b><i>${esc(x.n)}</i><small>${esc(x.p||'')}</small></span></a>`:'';mark()}
