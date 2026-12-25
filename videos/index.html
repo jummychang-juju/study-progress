@@ -101,7 +101,7 @@ summary h2,summary h3{flex:1}summary span{color:var(--dim);font-size:14px;flex:n
 .who{flex:1;display:flex;gap:6px;max-width:620px}.who button{flex:1;min-height:44px;padding:0 6px;border:2px solid var(--ink);border-radius:10px;background:none;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bar .who{padding:0 0 8px;margin:0 auto}.bar .wrap{max-width:1080px;margin:0 auto;padding:0 16px}.bar .who{margin:0}.bar .who button{border-color:currentColor}.bar .who button[aria-pressed=true]{background:var(--on);color:var(--c);border-color:var(--on)}.bar.c3 .who button[aria-pressed=true]{color:#fff}
 .link{border:0;background:none;color:var(--link);min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
-.ask{border:2px solid var(--ink);border-radius:12px;padding:12px 14px 14px;margin-bottom:14px;max-width:620px}.ask h2{font-size:17px;margin-bottom:8px}.ask p{font-size:15px;color:var(--dim);margin-top:8px}.ask .seg{grid-template-columns:repeat(3,1fr)}.ask label{display:flex;align-items:center;gap:10px;margin-top:8px}.ask label span{flex:none;width:3em;font-weight:700}.ask input{flex:1;height:46px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px}.ask .btn{margin-top:12px}main:has(#res:not([hidden])) .ask{display:none}
+.ask{border:2px solid var(--ink);border-radius:12px;padding:12px 14px 14px;margin-bottom:14px;max-width:620px}.ask h2{font-size:17px;margin-bottom:8px}.ask p{font-size:15px;color:var(--dim);margin-top:8px}.ask .seg{grid-template-columns:repeat(3,1fr)}.ask label{display:flex;align-items:center;gap:10px;margin-top:8px}.ask label span{flex:none;width:5em;font-weight:700}.ask input{flex:1;min-width:0;height:46px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px}.ask .btn{margin-top:12px}main:has(#res:not([hidden])) .ask{display:none}
 a.link{display:inline-flex;align-items:center}
 .len{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:-8px 0 14px;max-width:620px}.len button{min-height:44px;padding:0 2px;border:2px solid var(--line);border-radius:10px;background:none;font-size:clamp(12.5px,3.7vw,14px);font-weight:700;white-space:nowrap}.len button[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
 .sec>summary em{font-style:normal;font-size:13px;font-weight:700;background:var(--note);border-radius:6px;padding:2px 7px;flex:none}
@@ -174,16 +174,16 @@ for(const k in T){const t=T[k];if(!t.parts){V[k]={k,t:k,n:t.n,sub:t.sub,c:t.c,ro
  P[k]=t.parts.map(([s,code,c,fit,miss,secs])=>V[k+'-'+code]={k:k+'-'+code,t:k,multi:1,n:t.n,sub:s,c,rows:[['適合',fit],['缺',miss]],ch:t.ch,intro:t.note?[['p',[t.note]]]:[],own:secs,secs:[...secs,...t.common]});
  V[k]={k,t:k,pick:1,n:t.n,sub:t.parts[0][0],c:t.c,rows:[['適合',t.fit],['缺',t.miss]],ch:t.ch,intro:t.note?[['p',[t.note]]]:[],secs:[]}}
 const X=D.exam.map(z=>V['exam-'+z.k]={k:'exam-'+z.k,exam:1,n:'會考'+z.s,sub:z.s,c:z.c,rows:[['試題',z.ys+' 年'],['還有',z.has.join('、')],['缺',z.gap?z.gap+' 年的試題':'']],ch:[],intro:[],secs:z.secs});
-// ---- 這台手機給幾個孩子用：最多 3 個，愛心、上次看到、星星、看完日期各記各的。第一個孩子用原來的 jhv-my、jhv-star、jhv-done，第二、三個後面加 -2、-3。n 是 0 表示還沒選，當成一個 ----
-const KK='jhv-kids',ORD=['老大','老二','老三'];let kids={n:0,names:['','',''],now:0};
+// ---- 這台手機給幾個學生用：最多 3 個，愛心、上次看到、星星、看完日期各記各的。第一位用原來的 jhv-my、jhv-star、jhv-done，第二、三個後面加 -2、-3。n 是 0 表示還沒選，當成一個 ----
+const KK='jhv-kids',ORD=['第一位','第二位','第三位'];let kids={n:0,names:['','',''],now:0};
 function loadKids(){try{const o=JSON.parse(localStorage.getItem(KK)||'null');if(!o||typeof o!=='object')return;const n=[1,2,3].includes(o.n)?o.n:0;
  kids={n,names:[0,1,2].map(i=>Array.isArray(o.names)&&typeof o.names[i]==='string'?o.names[i].slice(0,6):''),now:Number.isInteger(o.now)&&o.now>0&&o.now<n?o.now:0}}catch(e){}}
 const saveKids=()=>{try{localStorage.setItem(KK,JSON.stringify(kids))}catch(e){}};
 loadKids();
 const own1=(b,i=kids.now)=>b+(i?'-'+(i+1):''),kidName=i=>kids.names[i].trim()||ORD[i],whose=()=>kids.n>1?kidName(kids.now)+'的':'我的';
-const tabs=()=>kids.n>1?`<div class="who" role="group" aria-label="換孩子">${ORD.slice(0,kids.n).map((x,i)=>`<button data-kid="${i}" aria-pressed="${i===kids.now}">${esc(kidName(i))}</button>`).join('')}</div>`:'';
+const tabs=()=>kids.n>1?`<div class="who" role="group" aria-label="換學生">${ORD.slice(0,kids.n).map((x,i)=>`<button data-kid="${i}" aria-pressed="${i===kids.now}">${esc(kidName(i))}</button>`).join('')}</div>`:'';
 const barTabs=()=>kids.n>1?`<div class="wrap">${tabs()}</div>`:'';
-// ---- 每個孩子自己的年級和段考日期，不設也能用。g 是 7、8、9，y 是哪一學年設的（八月自動升一年級），e 是段考第一天 ----
+// ---- 每位學生自己的年級和段考日期，不設也能用。g 是 7、8、9，y 是哪一學年設的（八月自動升一年級），e 是段考第一天 ----
 const OKEY='jhv-opt',isDay=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x);let opt={};
 const cleanOpt=o=>{const r={};if(o&&typeof o==='object'){if([7,8,9].includes(o.g)&&Number.isInteger(o.y)){r.g=o.g;r.y=o.y}if(isDay(o.e))r.e=o.e}return r};
 function loadOpt(){try{opt=cleanOpt(JSON.parse(localStorage.getItem(own1(OKEY))||'null'))}catch(e){opt={}}}
@@ -325,7 +325,7 @@ function one(k){
  wire($('q1'),$('q1x'),$('r1'),$('secs'),k,$('q1len'));
  state(k);
 }
-// ---- 設了年級的孩子：打開清單就先到那個年級這學期的段落。只看段落標題，看不出年級、或沒有這學期的就照原來的樣子 ----
+// ---- 設了年級的學生：打開清單就先到那個年級這學期的段落。只看段落標題，看不出年級、或沒有這學期的就照原來的樣子 ----
 const NOG=/會考|模考|模擬考|舊版|升國|高中|高職|看之前|最多人看|讀書方法|暑假|資優|進階|補充|心情|短片|短影音/;
 function level(h,g){const x=h.replace(/（[^）]*）/g,'');if(NOG.test(x)||/[一二三七八九]到/.test(x))return 0;const hit=([a,b],s)=>new RegExp(`(?:國${a}|${b}年級|${b}(?=[上下]))${s}`).test(x),G=GR[g-7],o=term()==='上'?'下':'上';
  return hit(G,term())?3:!hit(G,'')||hit(G,o)?0:GR.some(q=>q!==G&&hit(q,''))?1:2}
@@ -391,10 +391,10 @@ function starPage(){const el=$('one');delete el.dataset.k;
  el.innerHTML=`<div class="bar c3"><div class="w"><a href="#">‹ 首頁</a></div>${barTabs()}</div><div class="hero c3"><div class="w"><h1>這次段考要看</h1><p id="sum"></p><div id="exam"></div></div></div>
 <div class="w res"><div id="acts" class="acts">${give('孩子')}<button id="copy"${give('')?'':' class="btn"'}>複製清單</button><button id="wipe">考完了，全部清掉</button></div><div id="say" aria-live="polite"></div>
 ${stars.size?bySub().map(([s,L])=>`<h2>${esc(s)}</h2><ul>${L.map(x=>item(x)).join('')}</ul>`).join(''):'<p>打開一位老師的清單，按影片右邊的星星，就會收到這裡，照科目排好。</p>'}
-<p style="margin-top:18px">${kept?'看完一支，就按左邊的圓圈記下日期。星星和日期都只存在這台裝置，孩子要用自己的手機看，就把清單傳過去。':'這個瀏覽器不能存星星，關掉就會不見。'}</p><div id="log"></div></div>`;
+<p style="margin-top:18px">${kept?'看完一支，就按左邊的圓圈記下日期。星星和日期都只存在這台裝置，要用別台手機看，就把清單傳過去。':'這個瀏覽器不能存星星，關掉就會不見。'}</p><div id="log"></div></div>`;
  starNote();exam();let sure=0;sender(starText,'複製好了。打開 LINE，在對話框貼上，再送出。');
  $('wipe').onclick=e=>{const b=e.currentTarget;if(!sure){sure=1;b.textContent=`確定清掉 ${stars.size} 支`;setTimeout(()=>{if(sure){sure=0;b.textContent='考完了，全部清掉'}},5000);return}sure=0;saveStars(()=>stars.clear());if(opt.e)saveOpt(o=>{delete o.e});starPage()}}
-// 段考日期：一個孩子一個，不設就沒有倒數
+// 段考日期：一位學生一個，不設就沒有倒數
 // 選日期的時候不能把那一格換掉（iPhone 每轉一下就算改一次），所以只畫一次，之後只改字
 function exam(){const e=$('exam');if(!e)return;const n=opt.e?daysTo(opt.e):0;
  if(!e.firstChild)e.innerHTML=`<p></p><label class="exd"><span></span><input type="date" id="exday" min="${today()}" aria-label="段考第一天"></label><button class="exn" id="exoff">不倒數</button>`;
@@ -432,30 +432,30 @@ document.addEventListener('click',e=>{
  const k=a.closest('[data-k]')?.dataset.k,u=un(a.getAttribute('href')),w=k&&has(k)&&!a.closest('.hero')&&where(k,u);
  if(w){save(m=>{m.l[k]={u,n:w.n,p:w.p,t:Date.now()}});setTimeout(refresh,0)}});
 addEventListener('storage',e=>{if(e.key===KK){const o=kids.now;loadKids();const n=kids.now;kids.now=o;asking=false;drawKids();useKid(n);return}if(cur==='set'){if(e.key&&e.key.startsWith('jhv-')){load();loadStars();loadFins();loadOpt()}return}if(e.key===own1(OKEY)){loadOpt();if(cur==='stars')exam();else refresh()}if(e.key===own1(KEY)){load();refresh()}if(e.key===own1(SKEY)){loadStars();if(cur==='stars')starPage();else{paint();refresh()}}if(e.key===own1(DKEY)){loadFins();if(cur==='stars')starPage();else if(cur==='done')donePage();else{document.querySelectorAll('[data-tick]').forEach(paintOne);refresh()}}});
-// ---- 換孩子、設定幾個孩子 ----
+// ---- 換學生、設定幾個學生 ----
 let asking=false;const mem={};
 const hasMarks=i=>[KEY,SKEY,DKEY].some(b=>{try{const x=localStorage.getItem(own1(b,i));return !!x&&x!=='[]'&&x!=='{"f":[],"l":{}}'}catch(e){return false}});
 function useKid(i){if(i!==kids.now){mem[kids.now]={my,stars,fins};kids.now=i;gone.clear();undo=null;const m=mem[i]||{};
   my=!saved&&m.my||{f:[],l:{}};stars=!kept&&m.stars||new Map();fins=!wrote&&m.fins||new Map();if(saved)load();if(kept)loadStars();if(wrote)loadFins();loadOpt()}
  for(const b of document.querySelectorAll('[data-kid]'))b.setAttribute('aria-pressed',+b.dataset.kid===i);
  if(cur==='set')return;if(cur==='stars')starPage();else if(cur==='done')donePage();else{paint();document.querySelectorAll('[data-tick]').forEach(paintOne);refresh()}}
-const kidNote=n=>`${n>1?(hasMarks(0)?`原來標好的都在${esc(kidName(0))}那裡。`:'')+'名字只存在這台裝置。':'兩個以上，愛心、星星和看完日期會分開記。'}${ORD.map((o,i)=>i).filter(i=>i>=Math.max(n,1)&&hasMarks(i)).map(i=>`${esc(kidName(i))}的紀錄還留著，選回 ${i+1} 個就看得到。`).slice(-1).join('')}`;
+const kidNote=n=>`${n>1?(hasMarks(0)?'原來標記好的都在第一位學生那裡。':'')+'名字只存在這台裝置。':'兩個以上，愛心、星星和看完日期會分開記。'}${ORD.map((o,i)=>i).filter(i=>i>=Math.max(n,1)&&hasMarks(i)).map(i=>`${esc(kidName(i))}的紀錄還留著，選回 ${i+1} 個就看得到。`).slice(-1).join('')}`;
 function drawKids(){const el=$('kids'),n=kids.n,set=asking||!n&&saved;el.className=!set&&n>1?'on':'';
  el.innerHTML=!set?(n>1?`<div class="w">${tabs()}<a class="link" href="#set">設定</a></div>`:'')
-  :`<div class="w"><section class="ask"><h2>這台手機給幾個孩子用？</h2><div class="seg" role="group" aria-label="幾個孩子">${[1,2,3].map(x=>`<button data-kids="${x}" aria-pressed="${x===n}">${x} 個</button>`).join('')}</div>`
-  +(n>1?ORD.slice(0,n).map((o,i)=>`<label><span>${o}</span><input data-name="${i}" maxlength="6" autocomplete="off" placeholder="名字，不填也可以" value="${esc(kids.names[i])}"></label>`).join(''):'')
+  :`<div class="w"><section class="ask"><h2>這台手機給幾個學生用？</h2><div class="seg" role="group" aria-label="幾個學生">${[1,2,3].map(x=>`<button data-kids="${x}" aria-pressed="${x===n}">${x} 個</button>`).join('')}</div>`
+  +(n>1?ORD.slice(0,n).map((o,i)=>`<label><span>${o}學生</span><input data-name="${i}" maxlength="6" autocomplete="off" placeholder="名字，不填也可以" value="${esc(kids.names[i])}"></label>`).join(''):'')
   +`<p>${kidNote(n)}</p>`
   +(n?'<button class="btn" data-kidok>好了</button>':'<a class="link" href="#set">換手機？把備份放回來</a>')+'</section></div>';
- $('more1').innerHTML=!set&&n<2?'<a class="link" href="#set" style="margin:-6px 0 10px">設定：年級、幾個孩子、備份</a>':''}
+ $('more1').innerHTML=!set&&n<2?'<a class="link" href="#set" style="margin:-6px 0 10px">設定：年級、幾個學生、備份</a>':''}
 const optOf=i=>{if(i===kids.now)return opt;try{return cleanOpt(JSON.parse(localStorage.getItem(own1(OKEY,i))||'null'))}catch(e){return {}}};
-// ---- 設定：幾個孩子、年級、備份和換手機。都不設也能用 ----
+// ---- 設定：幾個學生、年級、備份和換手機。都不設也能用 ----
 function setPage(){const el=$('one');delete el.dataset.k;const n=Math.max(1,kids.n);
  el.innerHTML=`<div class="bar c0"><div class="w"><a href="#">‹ 首頁</a></div></div><div class="hero c0"><div class="w"><h1>設定</h1><p>不設定也可以直接用。</p></div></div>
-<div class="w set"><section><h2>這台手機給幾個孩子用？</h2><div class="seg" role="group" aria-label="幾個孩子">${[1,2,3].map(x=>`<button data-kids="${x}" aria-pressed="${x===n}">${x} 個</button>`).join('')}</div><p class="dim" style="margin:10px 0 0">${kidNote(n)}</p>
-<div id="kidrows">${ORD.slice(0,n).map((o,i)=>`<div class="kid">${n>1?`<b>${o}</b><input data-name="${i}" maxlength="6" autocomplete="off" aria-label="${o}的名字" placeholder="名字，不填也可以" value="${esc(kids.names[i])}">`:'<b>年級</b>'}${gradeRow(i)}</div>`).join('')}</div>
+<div class="w set"><section><h2>這台手機給幾個學生用？</h2><div class="seg" role="group" aria-label="幾個學生">${[1,2,3].map(x=>`<button data-kids="${x}" aria-pressed="${x===n}">${x} 個</button>`).join('')}</div><p class="dim" style="margin:10px 0 0">${kidNote(n)}</p>
+<div id="kidrows">${ORD.slice(0,n).map((o,i)=>`<div class="kid">${n>1?`<b>${o}學生</b><input data-name="${i}" maxlength="6" autocomplete="off" aria-label="${o}學生的名字" placeholder="名字，不填也可以" value="${esc(kids.names[i])}">`:'<b>年級</b>'}${gradeRow(i)}</div>`).join('')}</div>
 <p class="dim" style="margin:10px 0 0">選了年級，打開老師的清單會先到那個年級這學期的段落。每年八月自動升一年級。</p></section>
 <section><h2>備份和換手機</h2><p>愛心、星星、看完日期和上次看到，都只存在這台裝置。手機壞了、清掉瀏覽器資料，或很久沒打開，都可能不見。</p>
-${hasAny()?`<p>把備份傳給自己留著，換手機時貼到新手機的這一頁。從這裡搬到桌面的 App 版，或是搬回來，也是用這個。</p><div class="acts">${give('自己')}<button id="copy"${give('')?'':' class="btn"'}>複製備份</button></div><p class="dim" style="margin:8px 0 0">裡面有孩子的名字和標過的影片，傳給自己就好。${[1,2].filter(i=>i>=n&&hasMarks(i)).map(i=>`${esc(kidName(i))}的紀錄沒有包在裡面，要先選回 ${i+1} 個。`).slice(-1).join('')}${backup().length>9000?`這份有 ${backup().length} 個字，LINE 一則可能放不下，請貼到備忘錄或寄給自己。`:''}<span id="bakday">${bakDay()}</span></p><div id="say" aria-live="polite"></div>`:'<p class="dim">現在還沒有標過東西，等有了再備份就好。</p>'}</section>
+${hasAny()?`<p>把備份傳給自己留著，換手機時貼到新手機的這一頁。從這裡搬到桌面的 App 版，或是搬回來，也是用這個。</p><div class="acts">${give('自己')}<button id="copy"${give('')?'':' class="btn"'}>複製備份</button></div><p class="dim" style="margin:8px 0 0">裡面有學生的名字和標過的影片，傳給自己就好。${[1,2].filter(i=>i>=n&&hasMarks(i)).map(i=>`${esc(kidName(i))}的紀錄沒有包在裡面，要先選回 ${i+1} 個。`).slice(-1).join('')}${backup().length>9000?`這份有 ${backup().length} 個字，LINE 一則可能放不下，請貼到備忘錄或寄給自己。`:''}<span id="bakday">${bakDay()}</span></p><div id="say" aria-live="polite"></div>`:'<p class="dim">現在還沒有標過東西，等有了再備份就好。</p>'}</section>
 <section><h2>把備份放回來</h2><p>打開之前傳給自己的備份，整段複製，貼在這裡。</p><textarea id="bak" aria-label="貼上備份" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea><div class="acts" style="margin-top:8px"><button id="look">看看裡面有什麼</button></div><div id="bakout" aria-live="polite"></div></section></div>`;
  if(hasAny())sender(backup,'複製好了。貼到只有自己的 LINE 聊天室或備忘錄，留著就好。',()=>{try{localStorage.setItem('jhv-bak',today())}catch(e){}const b=$('bakday');if(b)b.textContent=bakDay()});
  $('look').onclick=lookBak}
@@ -463,7 +463,7 @@ const gradeRow=i=>{const g=gradeOf(optOf(i));return `<div class="seg" role="grou
 const bakDay=()=>{try{const d=localStorage.getItem('jhv-bak');return isDay(d)?`上次備份是 ${md(d)}。`:''}catch(e){return ''}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-grade]');if(!b)return;const g=+b.dataset.grade;saveOpt(o=>{if(g){o.g=g;o.y=schoolYear()}else{delete o.g;delete o.y}},+b.dataset.i);for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x===b)});
 // ---- 備份：一段純文字，影片只記代號，標題放回來時再從頁面裡找。最後有檢查碼，少一個字就看得出來 ----
-// JHV1*日期*幾個孩子,現在是誰,名字…*老大*老二*老三*檢查碼*END；一個孩子是 收藏!上次看到!星星!看完!年級和段考日
+// JHV1*日期*幾個學生,現在是誰,名字…*第一位*第二位*第三位*檢查碼*END；一位學生是 收藏!上次看到!星星!看完!年級和段考日
 const e1=t=>encodeURIComponent(t).replace(/[!*'()~.]/g,c=>'%'+c.charCodeAt(0).toString(16)).replace(/%/g,'='),e2=t=>decodeURIComponent(t.replace(/=/g,'%')),hash=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(36)};
 const D0=Date.UTC(2020,0,1),dn=x=>{const [y,m,d]=x.split('-').map(Number);return Math.round((Date.UTC(y,m-1,d)-D0)/864e5).toString(36).padStart(3,'0')},nd=x=>new Date(D0+parseInt(x,36)*864e5).toISOString().slice(0,10);
 const empty=()=>({my:{f:[],l:{}},stars:new Map(),fins:new Map(),opt:{}});
@@ -505,7 +505,7 @@ function lookBak(){const out=$('bakout'),bad=t=>{out.innerHTML=`<p class="pick">
  out.innerHTML=`<div class="pick"><p style="margin:0">${md(B.day)} 的備份，裡面有：</p>${L.map(i=>one?`<label><small>${sum(B.kids[i])}</small></label>`:`<label>${esc(B.names[i].trim()||ORD[i])}<small>${sum(B.kids[i])}</small><select data-to="${i}">${[0,1,2].map(j=>`<option value="${j}"${to[i]===j?' selected':''}>放到${esc(kidName(j)===ORD[j]?ORD[j]:ORD[j]+'（'+kidName(j)+'）')}${some(readKid(j))?'，和原來的合在一起':''}</option>`).join('')}<option value="-1"${to[i]<0?' selected':''}>不要放進來</option></select></label>`).join('')}
 ${B.lost?`<p class="dim" style="margin:10px 0 0">有 ${B.lost} 支影片現在的清單裡找不到，不會放進來。</p>`:''}</div><p class="dim">這台手機原來的紀錄都會留著，只會加，不會刪。</p><div class="acts" style="margin-top:0"><button class="btn" id="putin">放進來</button></div><div id="puterr"></div>`;
  $('putin').onclick=()=>{const m=one?{[L[0]]:0}:Object.fromEntries([...out.querySelectorAll('[data-to]')].map(s=>[s.dataset.to,+s.value])),T=Object.values(m).filter(j=>j>=0),err=t=>{$('puterr').innerHTML=`<p class="pick">${t}</p>`};
-  if(!T.length)return err('都選了不要放進來。');if(new Set(T).size<T.length)return err('有兩個孩子放到同一個位置，請改成不一樣的。');
+  if(!T.length)return err('都選了不要放進來。');if(new Set(T).size<T.length)return err('有兩位學生放到同一個位置，請改成不一樣的。');
   const KS=[KK,...[0,1,2].flatMap(i=>[KEY,SKEY,DKEY,OKEY].map(b=>own1(b,i)))],old=KS.map(k=>localStorage.getItem(k)),back=()=>KS.forEach((k,i)=>{old[i]==null?localStorage.removeItem(k):localStorage.setItem(k,old[i])}),again=()=>{loadKids();load0()};
   try{for(const i in m){const j=m[i];if(j<0)continue;const a=readKid(j),b=B.kids[i],l={...a.my.l};for(const k in b.my.l)if(!l[k]||b.my.l[k].t>(l[k].t||0))l[k]=b.my.l[k];
     const w=(b1,x)=>localStorage.setItem(own1(b1,j),JSON.stringify(x));w(KEY,{f:[...new Set([...a.my.f,...b.my.f])],l});w(SKEY,[...new Map([...b.stars,...a.stars]).values()]);w(DKEY,[...new Map([...b.fins,...a.fins]).values()]);
