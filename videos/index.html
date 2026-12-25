@@ -299,7 +299,7 @@ const refresh=()=>{if(cur==='stars'||cur==='done')finCount();else if(cur)state(c
 const paint=()=>{for(const b of document.querySelectorAll('[data-star]'))b.setAttribute('aria-pressed',stars.has(b.dataset.star))};
 const bySub=()=>{const G=new Map(names.map(n=>[n,[]]));for(const x of stars.values()){const s=G.has(x.s)?x.s:'其他';if(!G.has(s))G.set(s,[]);G.get(s).push(x)}return [...G].filter(g=>g[1].length)};
 const starText=()=>'這次段考要看\n'+bySub().map(([s,L])=>`\n【${s}】\n`+L.map(x=>`${x.n}（${x.w}）\n${url(x.u)}`).join('\n')).join('\n');
-function starNote(){const e=$('sum');if(!e)return;e.textContent=stars.size?`${stars.size} 支，看完 ${seen()} 支`:'還沒有標影片';$('acts').hidden=!stars.size;const g=$('give');if(g&&g.href)g.href=lineUrl()}
+function starNote(){const e=$('sum');if(!e)return;e.textContent=stars.size?`${stars.size} 支，看完 ${seen()} 支`:'還沒有標影片';$('acts').hidden=!stars.size;const g=$('give');if(g&&g.href)g.href=lineUrl();$('log').innerHTML=logLink()}
 const lineUrl=()=>'https://line.me/R/share?text='+encodeURIComponent(starText());
 // 能叫出手機的分享選單就用（App 版）；合輯頁的框不准，手機上改用 LINE 自己的分享網址；電腦上只留複製
 const inFrame=(()=>{try{return window.top!==window}catch(e){return true}})();
@@ -315,7 +315,7 @@ function starPage(){const el=$('one');delete el.dataset.k;
  el.innerHTML=`<div class="bar c3"><div class="w"><a href="#">‹ 首頁</a></div></div><div class="hero c3"><div class="w"><h1>這次段考要看</h1><p id="sum"></p></div></div>
 <div class="w res"><div id="acts" class="acts">${GIVE}<button id="copy"${GIVE?'':' class="btn"'}>複製清單</button><button id="wipe">考完了，全部清掉</button></div><div id="say" aria-live="polite"></div>
 ${stars.size?bySub().map(([s,L])=>`<h2>${esc(s)}</h2><ul>${L.map(x=>item(x)).join('')}</ul>`).join(''):'<p>打開一位老師的清單，按影片右邊的星星，就會收到這裡，照科目排好。</p>'}
-<p style="margin-top:18px">${kept?'看完一支，就按左邊的圓圈記下日期。星星和日期都只存在這台裝置，孩子要用自己的手機看，就把清單傳過去。':'這個瀏覽器不能存星星，關掉就會不見。'}</p>${logLink()}</div>`;
+<p style="margin-top:18px">${kept?'看完一支，就按左邊的圓圈記下日期。星星和日期都只存在這台裝置，孩子要用自己的手機看，就把清單傳過去。':'這個瀏覽器不能存星星，關掉就會不見。'}</p><div id="log"></div></div>`;
  starNote();const say=$('say');let sure=0;
  const copy=async()=>{const t=starText(),b=$('copy');try{await navigator.clipboard.writeText(t);b.classList.add('yes');b.textContent='✓ 已複製';say.innerHTML='<p>複製好了。打開 LINE，在對話框貼上，再送出。</p>';setTimeout(()=>{b.classList.remove('yes');b.textContent='複製清單'},4000)}catch(e){say.innerHTML='<p>按住下面的字，全選再複製。</p><textarea readonly></textarea>';const a=say.lastElementChild;a.value=t;a.focus();a.select()}};
  $('copy').onclick=copy;const g=$('give');
