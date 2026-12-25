@@ -96,6 +96,11 @@ summary h2,summary h3{flex:1}summary span{color:var(--dim);font-size:14px;flex:n
 .add .in{padding:2px 14px 14px}.add .in>*{margin:0 0 10px}.add ol{padding-left:1.5em}.add li{margin-bottom:6px}.add li svg{width:18px;height:18px;vertical-align:-3px;margin-left:3px}.add .dim{color:var(--dim);font-size:15px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--link);color:#fff;font-weight:700;text-decoration:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg button{min-height:44px;border:2px solid var(--line);border-radius:10px;background:none;font-weight:700}.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
+#kids.on{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0;margin-bottom:8px}#kids.on .w{display:flex;gap:6px}
+.who{flex:1;display:flex;gap:6px;max-width:620px}.who button{flex:1;min-height:44px;padding:0 6px;border:2px solid var(--ink);border-radius:10px;background:none;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.who button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bar .who{padding:0 0 8px;margin:0 auto}.bar .wrap{max-width:1080px;margin:0 auto;padding:0 16px}.bar .who{margin:0}.bar .who button{border-color:currentColor}.bar .who button[aria-pressed=true]{background:var(--on);color:var(--c);border-color:var(--on)}.bar.c3 .who button[aria-pressed=true]{color:#fff}
+.link{border:0;background:none;color:var(--link);min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.ask{border:2px solid var(--ink);border-radius:12px;padding:12px 14px 14px;margin-bottom:14px;max-width:620px}.ask h2{font-size:17px;margin-bottom:8px}.ask p{font-size:15px;color:var(--dim);margin-top:8px}.ask .seg{grid-template-columns:repeat(3,1fr)}.ask label{display:flex;align-items:center;gap:10px;margin-top:8px}.ask label span{flex:none;width:3em;font-weight:700}.ask input{flex:1;height:46px;border:2px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px}.ask .btn{margin-top:12px}main:has(#res:not([hidden])) .ask{display:none}
 footer{color:var(--dim);font-size:14px;padding:22px 0 40px}footer p{max-width:70ch;margin-bottom:6px}
 @media(max-width:800px){.tips ul{display:flex;overflow-x:auto;margin:0 -16px;padding:0 16px 6px;scroll-snap-type:x proximity;scroll-padding:16px}.tips li{flex:0 0 168px;scroll-snap-align:start}}
 @media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
@@ -115,9 +120,11 @@ footer{color:var(--dim);font-size:14px;padding:22px 0 40px}footer p{max-width:70
 <p class="lead">51 份清單，8,500 多支影片，先選科目再選老師。</p>
 <div class="find"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="搜尋所有影片" placeholder="搜尋單元或老師，例如 國二下 浮力"><button id="qx" aria-label="清除搜尋" hidden>×</button></div>
 </div>
+<div id="kids"></div>
 <div id="res" class="w res" hidden aria-live="polite"></div>
 <div id="browse">
 <div class="w" id="mine"></div>
+<div class="w" id="more1"></div>
 <div class="w"><details class="add" id="add"><summary><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGAAAABgCAMAAADVRocKAAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOmEyNzI5ODQxLWRhYWUtNGU1MS05OTdmLTUwODc5OWMwMTY4NwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoM3TitihG/zeOpIMXpcq9IQAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6MWJjODMwNDMtNmI1ZC00NWJhLWEzMWUtZjQ5YzhhYmJjZjJlbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaG9Tm2U8WXDgPiOAmfg4Sm8AAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIIyWmU11HNHf1pLQp+EK6i9beAFa4ojuotlIhHj4BauCpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2ip2KLZAssd34WsRTaMcUleAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFgguFgvbROGV5jrJLjew5z6fRE4jx3OxqoFkiH4o+GNs5pkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTphMjcyOTg0MS1kYWFlLTRlNTEtOTk3Zi01MDg3OTljMDE2ODcvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDo3N2NiOWIzYi1iMDA2LTRmOTEtYTYyYS1jZDBiODEzNDg5MDlyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggjJaZTXUc0d/WktCn4QrqL1t4AVriiO6i2UiEePgFq4KiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIDJiVJe353t8MNwd9n5qrUmMLWYxwEVFKhtQZCXTE+nromN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIGYZM2gHhLunJ+y/o9y+PvCtJBacPd8iiqIzKQzC62rGdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="" width="46" height="46"><b>放到手機桌面，像 App 一樣打開<small>iPhone、Android 都可以，不用付費</small></b></summary><div class="in">
 <!--go--><div id="inapp" hidden><p>LINE 裡面沒辦法加，先換到手機的瀏覽器。</p>
 <a class="btn" href="https://jummychang-juju.github.io/study-progress/videos/?openExternalBrowser=1&amp;add=1">用手機的瀏覽器打開</a>
@@ -154,15 +161,24 @@ for(const k in T){const t=T[k];if(!t.parts){V[k]={k,t:k,n:t.n,sub:t.sub,c:t.c,ro
  P[k]=t.parts.map(([s,code,c,fit,miss,secs])=>V[k+'-'+code]={k:k+'-'+code,t:k,multi:1,n:t.n,sub:s,c,rows:[['適合',fit],['缺',miss]],ch:t.ch,intro:t.note?[['p',[t.note]]]:[],own:secs,secs:[...secs,...t.common]});
  V[k]={k,t:k,pick:1,n:t.n,sub:t.parts[0][0],c:t.c,rows:[['適合',t.fit],['缺',t.miss]],ch:t.ch,intro:t.note?[['p',[t.note]]]:[],secs:[]}}
 const X=D.exam.map(z=>V['exam-'+z.k]={k:'exam-'+z.k,exam:1,n:'會考'+z.s,sub:z.s,c:z.c,rows:[['試題',z.ys+' 年'],['還有',z.has.join('、')],['缺',z.gap?z.gap+' 年的試題':'']],ch:[],intro:[],secs:z.secs});
+// ---- 這台手機給幾個孩子用：最多 3 個，愛心、上次看到、星星、看完日期各記各的。第一個孩子用原來的 jhv-my、jhv-star、jhv-done，第二、三個後面加 -2、-3。n 是 0 表示還沒選，當成一個 ----
+const KK='jhv-kids',ORD=['老大','老二','老三'];let kids={n:0,names:['','',''],now:0};
+function loadKids(){try{const o=JSON.parse(localStorage.getItem(KK)||'null');if(!o||typeof o!=='object')return;const n=[1,2,3].includes(o.n)?o.n:0;
+ kids={n,names:[0,1,2].map(i=>Array.isArray(o.names)&&typeof o.names[i]==='string'?o.names[i].slice(0,6):''),now:Number.isInteger(o.now)&&o.now>0&&o.now<n?o.now:0}}catch(e){}}
+const saveKids=()=>{try{localStorage.setItem(KK,JSON.stringify(kids))}catch(e){}};
+loadKids();
+const own1=(b,i=kids.now)=>b+(i?'-'+(i+1):''),kidName=i=>kids.names[i].trim()||ORD[i],whose=()=>kids.n>1?kidName(kids.now)+'的':'我的';
+const tabs=()=>kids.n>1?`<div class="who" role="group" aria-label="換孩子">${ORD.slice(0,kids.n).map((x,i)=>`<button data-kid="${i}" aria-pressed="${i===kids.now}">${esc(kidName(i))}</button>`).join('')}</div>`:'';
+const barTabs=()=>kids.n>1?`<div class="wrap">${tabs()}</div>`:'';
 // ---- 黃色星星：這次段考要看的影片，也只存在看的人自己的瀏覽器。u 連結、k 清單代號、s 科目、w 老師、n 標題、p 段落、d 長度、o 打開過的時間 ----
 const SKEY='jhv-star';let stars=new Map(),kept=true;
-function loadStars(){try{const o=JSON.parse(localStorage.getItem(SKEY)||'[]');stars=new Map((Array.isArray(o)?o:[]).filter(x=>x&&/^[wps]:/.test(x.u)&&typeof x.n==='string').map(x=>[x.u,x]))}catch(e){}}
-function saveStars(f){if(kept)loadStars();f();try{localStorage.setItem(SKEY,JSON.stringify([...stars.values()]));kept=true}catch(e){kept=false}}
+function loadStars(){try{const o=JSON.parse(localStorage.getItem(own1(SKEY))||'[]');stars=new Map((Array.isArray(o)?o:[]).filter(x=>x&&/^[wps]:/.test(x.u)&&typeof x.n==='string').map(x=>[x.u,x]))}catch(e){}}
+function saveStars(f){if(kept)loadStars();f();try{localStorage.setItem(own1(SKEY),JSON.stringify([...stars.values()]));kept=true}catch(e){kept=false}}
 loadStars();
 // ---- 看完的日期：每支影片都能標，也只存在看的人自己的瀏覽器，清掉星星不會動到。day 是 2026-12-25 這種寫法 ----
 const DKEY='jhv-done';let fins=new Map(),wrote=true;
-function loadFins(){try{const o=JSON.parse(localStorage.getItem(DKEY)||'[]');fins=new Map((Array.isArray(o)?o:[]).filter(x=>x&&/^[wps]:/.test(x.u)&&typeof x.n==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.day)).map(x=>[x.u,x]))}catch(e){}}
-function saveFins(f){if(wrote)loadFins();f();try{localStorage.setItem(DKEY,JSON.stringify([...fins.values()]));wrote=true}catch(e){wrote=false}}
+function loadFins(){try{const o=JSON.parse(localStorage.getItem(own1(DKEY))||'[]');fins=new Map((Array.isArray(o)?o:[]).filter(x=>x&&/^[wps]:/.test(x.u)&&typeof x.n==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.day)).map(x=>[x.u,x]))}catch(e){}}
+function saveFins(f){if(wrote)loadFins();f();try{localStorage.setItem(own1(DKEY),JSON.stringify([...fins.values()]));wrote=true}catch(e){wrote=false}}
 loadFins();
 const today=()=>{const d=new Date(),z=n=>String(n).padStart(2,'0');return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`};
 const md=x=>{const [y,m,d]=x.split('-').map(Number);return (y===new Date().getFullYear()?'':y+'/')+m+'/'+d};
@@ -188,8 +204,8 @@ const fm=t=>`<div class="fm">${t.rows.filter(r=>r[1]).map(r=>`<span>${r[0]}</spa
 const KEY='jhv-my',HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.8 3 12.4 3 8.9 3 6.2 5.1 4.2 7.6 4.2c1.8 0 3.4 1 4.4 2.7 1-1.7 2.6-2.7 4.4-2.7C18.9 4.2 21 6.2 21 8.9c0 3.5-2.5 6.9-9 11.6z"/></svg>';
 let my={f:[],l:{}},saved=true;
 const has=k=>Object.prototype.hasOwnProperty.call(V,k);
-function load(){try{const o=JSON.parse(localStorage.getItem(KEY)||'null');if(o&&typeof o==='object'){my={f:Array.isArray(o.f)?o.f.filter(k=>typeof k==='string'):[],l:{}};for(const k in o.l||{}){const x=o.l[k];if(x&&typeof x.u==='string'&&typeof x.n==='string')my.l[k]=x}}}catch(e){}}
-function save(f){load();f(my);try{localStorage.setItem(KEY,JSON.stringify(my));saved=true}catch(e){saved=false}}
+function load(){try{const o=JSON.parse(localStorage.getItem(own1(KEY))||'null');if(o&&typeof o==='object'){my={f:Array.isArray(o.f)?o.f.filter(k=>typeof k==='string'):[],l:{}};for(const k in o.l||{}){const x=o.l[k];if(x&&typeof x.u==='string'&&typeof x.n==='string')my.l[k]=x}}}catch(e){}}
+function save(f){load();f(my);try{localStorage.setItem(own1(KEY),JSON.stringify(my));saved=true}catch(e){saved=false}}
 try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){saved=false}
 load();
 const lastOf=k=>has(k)&&Object.prototype.hasOwnProperty.call(my.l,k)?my.l[k]:null;
@@ -210,7 +226,7 @@ function mine(){let k=null;for(const x in my.l)if(has(x)&&(!k||my.l[x].t>my.l[k]
  $('mine').innerHTML+=`<a class="mine star" href="#stars">${S5}<span><i>這次段考要看${stars.size?`，${stars.size} 支`:''}</i><small>${stars.size?`看完 ${seen()} 支`:'按影片旁邊的星星，就會收在這裡'}</small></span></a>`}
 const seen=()=>[...stars.keys()].filter(u=>fins.has(u)).length;
 const favs=()=>{const F=my.f.filter(k=>has(k)&&V[k].sub===st.s&&!V[k].exam&&!V[k].pick).map(k=>V[k]);
- return `<section class="fav"><h2>我的${esc(st.s)}收藏</h2>${F.length?`<ul class="cards">${F.map(t=>card(t,1)).join('')}</ul><p>${saved?'只存在這台裝置，別人看不到。':'這個瀏覽器不能存收藏，關掉就會不見。'}</p>`:`<p>按老師名字旁邊的愛心，就會收在這裡。</p>`}</section>`};
+ return `<section class="fav"><h2>${esc(whose()+st.s)}收藏</h2>${F.length?`<ul class="cards">${F.map(t=>card(t,1)).join('')}</ul><p>${saved?'只存在這台裝置，別人看不到。':'這個瀏覽器不能存收藏，關掉就會不見。'}</p>`:`<p>按老師名字旁邊的愛心，就會收在這裡。</p>`}</section>`};
 const size=t=>new Set(t.own.flatMap(all)).size,multi=s=>Object.values(V).filter(t=>t.multi&&t.sub===s).sort((a,b)=>size(b)-size(a));
 const chips=(L,now)=>`<div class="chips">${L.map(t=>`<a href="#${t.k}"${t.k===now?' aria-current="page"':''}>${esc(t.sub)}</a>`).join('')}</div>`;
 $('tips').innerHTML='<li>會考歷屆試題、總複習、英聽和作文<br><a href="#exam">會考專區</a></li>'+D.tips.map(([q,ts,f])=>{let i=0;return `<li>${esc(q)}<br>${esc(f).replace(/\{\}/g,()=>{const t=ts[i++];return `<a href="#${t[1]}">${esc(t[0])}</a>`})}</li>`}).join('');
@@ -261,7 +277,7 @@ function one(k){
  const head=t.pick?'<p>先選科目</p>'+chips(P[t.t]):`<p>${esc(t.exam?'每位老師的會考影片':t.sub)}，${esc(t.c)}</p>${fm(t)}`;
  const ch=t.ch.length?`<p>YouTube 頻道：${t.ch.map(x=>A(x[1],esc(x[0]))).join('')}</p>`:'';
  const sib=t.exam?'<p>換一科</p>'+chips(X,k):t.multi&&P[t.t].length>1?'<p>這個頻道的其他科</p>'+chips(P[t.t],k):'';
- el.innerHTML=`<div class="bar ${c}"><div class="w"><a href="#">‹ ${t.exam?'會考專區':t.pick?'所有老師':esc(t.sub)+'老師'}</a><a href="#stars" class="cnt"></a></div></div>
+ el.innerHTML=`<div class="bar ${c}"><div class="w"><a href="#">‹ ${t.exam?'會考專區':t.pick?'所有老師':esc(t.sub)+'老師'}</a><a href="#stars" class="cnt"></a></div>${barTabs()}</div>
 <div class="hero ${c}"><div class="w"><h1>${esc(t.n)}</h1>${head}${ch}${sib}${fav}</div></div>
 <div class="w" id="body1"><div id="cont"></div><div class="intro">${blocks(t.intro)}</div>
 <div class="find tool"${t.exam?' hidden':''}><input id="q1" type="search" enterkeyhint="search" autocomplete="off" aria-label="在這份清單裡搜尋" placeholder="在這份清單裡找單元"><button id="q1x" aria-label="清除搜尋" hidden>×</button></div>
@@ -281,7 +297,7 @@ function mark(){const k=onePage(),x=k&&lastOf(k);for(const e of document.querySe
 const onePage=()=>$('one').dataset.k||'';
 const cnt5=()=>{const e=document.querySelector('#one .cnt');if(e){e.hidden=!stars.size;e.textContent=`★ 這次段考 ${stars.size}`}};
 function state(k){$('one').dataset.k=k;cnt5();const b=document.querySelector('#one .keep'),x=lastOf(k),on=my.f.includes(k);
- if(b){b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?`已收在我的${V[k].sub}收藏`:'收藏這位老師'}
+ if(b){b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?`已收在${whose()}${V[k].sub}收藏`:'收藏這位老師'}
  $('cont').innerHTML=x?`<a class="mine" style="margin:14px 0 0" href="#${k}" data-go="${esc(x.u)}"><span><b>上次看到</b><i>${esc(x.n)}</i><small>${esc(x.p||'')}</small></span></a>`:'';mark();tally()}
 // 每一段標題右邊加「看完幾支」
 function tally(){const t=has(cur0())&&V[cur0()];if(!t)return;const put=(e,L)=>{const n=new Set(L.filter(u=>fins.has(u))).size;if(e.dataset.c==null)e.dataset.c=e.textContent;e.textContent=e.dataset.c+(n?`，看完 ${n}`:'')};
@@ -297,7 +313,7 @@ const refresh=()=>{if(cur==='stars'||cur==='done')finCount();else if(cur)state(c
 // ---- 這次段考要看：照科目排，可以複製貼給孩子，考完一次清掉 ----
 const paint=()=>{for(const b of document.querySelectorAll('[data-star]'))b.setAttribute('aria-pressed',stars.has(b.dataset.star))};
 const bySub=()=>{const G=new Map(names.map(n=>[n,[]]));for(const x of stars.values()){const s=G.has(x.s)?x.s:'其他';if(!G.has(s))G.set(s,[]);G.get(s).push(x)}return [...G].filter(g=>g[1].length)};
-const starText=()=>'這次段考要看\n'+bySub().map(([s,L])=>`\n【${s}】\n`+L.map(x=>`${x.n}（${x.w}）\n${url(x.u)}`).join('\n')).join('\n');
+const starText=()=>(kids.n>1?whose():'')+'這次段考要看\n'+bySub().map(([s,L])=>`\n【${s}】\n`+L.map(x=>`${x.n}（${x.w}）\n${url(x.u)}`).join('\n')).join('\n');
 function starNote(){const e=$('sum');if(!e)return;e.textContent=stars.size?`${stars.size} 支，看完 ${seen()} 支`:'還沒有標影片';$('acts').hidden=!stars.size;const g=$('give');if(g&&g.href)g.href=lineUrl();$('log').innerHTML=logLink()}
 const lineUrl=()=>'https://line.me/R/share?text='+encodeURIComponent(starText());
 // 能叫出手機的分享選單就用（App 版）；合輯頁的框不准，手機上改用 LINE 自己的分享網址；電腦上只留複製
@@ -307,11 +323,11 @@ const item=(x,extra)=>`<li class="v" data-k="${esc(x.k)}" data-u="${esc(x.u)}">$
 const logLink=()=>fins.size?`<a class="mine" style="margin-top:20px" href="#done"><span><i>看完紀錄，${fins.size} 支</i><small>照日期排，清掉星星也還在</small></span></a>`:'';
 // ---- 看完紀錄：照日期排 ----
 function donePage(){const el=$('one');delete el.dataset.k;const G=new Map();for(const x of [...fins.values()].sort((a,b)=>a.day<b.day?1:a.day>b.day?-1:b.t-a.t)){if(!G.has(x.day))G.set(x.day,[]);G.get(x.day).push(x)}
- el.innerHTML=`<div class="bar c4"><div class="w"><a href="#">‹ 首頁</a><a href="#stars">這次段考要看</a></div></div><div class="hero c4"><div class="w"><h1>看完紀錄</h1><p>${fins.size} 支</p></div></div>
+ el.innerHTML=`<div class="bar c4"><div class="w"><a href="#">‹ 首頁</a><a href="#stars">這次段考要看</a></div>${barTabs()}</div><div class="hero c4"><div class="w"><h1>看完紀錄</h1><p>${fins.size} 支</p></div></div>
 <div class="w res">${[...G].map(([d,L])=>`<h2>${md(d)}</h2><ul>${L.map(x=>item(x)).join('')}</ul>`).join('')||'<p>看完一支，就按影片左邊的圓圈，會記下今天的日期。</p>'}
 <p style="margin-top:18px">${wrote?'日期可以改，再按一次圓圈就會拿掉。只存在這台裝置。':'這個瀏覽器不能存日期，關掉就會不見。'}</p></div>`}
 function starPage(){const el=$('one');delete el.dataset.k;
- el.innerHTML=`<div class="bar c3"><div class="w"><a href="#">‹ 首頁</a></div></div><div class="hero c3"><div class="w"><h1>這次段考要看</h1><p id="sum"></p></div></div>
+ el.innerHTML=`<div class="bar c3"><div class="w"><a href="#">‹ 首頁</a></div>${barTabs()}</div><div class="hero c3"><div class="w"><h1>這次段考要看</h1><p id="sum"></p></div></div>
 <div class="w res"><div id="acts" class="acts">${GIVE}<button id="copy"${GIVE?'':' class="btn"'}>複製清單</button><button id="wipe">考完了，全部清掉</button></div><div id="say" aria-live="polite"></div>
 ${stars.size?bySub().map(([s,L])=>`<h2>${esc(s)}</h2><ul>${L.map(x=>item(x)).join('')}</ul>`).join(''):'<p>打開一位老師的清單，按影片右邊的星星，就會收到這裡，照科目排好。</p>'}
 <p style="margin-top:18px">${kept?'看完一支，就按左邊的圓圈記下日期。星星和日期都只存在這台裝置，孩子要用自己的手機看，就把清單傳過去。':'這個瀏覽器不能存星星，關掉就會不見。'}</p><div id="log"></div></div>`;
@@ -321,8 +337,8 @@ ${stars.size?bySub().map(([s,L])=>`<h2>${esc(s)}</h2><ul>${L.map(x=>item(x)).joi
  if(g&&!g.href)g.onclick=async()=>{try{await navigator.share({text:starText()})}catch(e){if(e.name!=='AbortError')copy()}};
  $('wipe').onclick=e=>{const b=e.currentTarget;if(!sure){sure=1;b.textContent=`確定清掉 ${stars.size} 支`;setTimeout(()=>{if(sure){sure=0;b.textContent='考完了，全部清掉'}},5000);return}sure=0;saveStars(()=>stars.clear());starPage()}}
 // 標看完、改日期。取消後 8 秒內再按，放回原來的日期，免得不小心按到
-const paintFin=u=>{for(const b of document.querySelectorAll('[data-tick]'))if(b.dataset.tick===u){b.setAttribute('aria-pressed',fins.has(u));const box=b.parentNode;box.querySelector('.fin')?.remove();const h=finLine(u);if(h){const at=box.querySelector('.at');at?at.insertAdjacentHTML('beforebegin',h):box.insertAdjacentHTML('beforeend',h)}}
- finCount()};
+const paintOne=b=>{const u=b.dataset.tick;b.setAttribute('aria-pressed',fins.has(u));const box=b.parentNode;box.querySelector('.fin')?.remove();const h=finLine(u);if(h){const at=box.querySelector('.at');at?at.insertAdjacentHTML('beforebegin',h):box.insertAdjacentHTML('beforeend',h)}};
+const paintFin=u=>{for(const b of document.querySelectorAll('[data-tick]'))if(b.dataset.tick===u)paintOne(b);finCount()};
 const finCount=()=>{if(cur==='stars')starNote();else if(cur==='done'){const e=document.querySelector('#one .hero p');if(e)e.textContent=fins.size+' 支'}else if(cur)tally();else mine()};
 let undo=null;
 function setFin(u,k){const w=has(k)&&where(k,u),old=stars.get(u);
@@ -349,7 +365,26 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('a[target]');if(!a)return;
  const k=a.closest('[data-k]')?.dataset.k,u=un(a.getAttribute('href')),w=k&&has(k)&&!a.closest('.hero')&&where(k,u);
  if(w){save(m=>{m.l[k]={u,n:w.n,p:w.p,t:Date.now()}});setTimeout(refresh,0)}});
-addEventListener('storage',e=>{if(e.key===KEY){load();refresh()}if(e.key===SKEY){loadStars();if(cur==='stars')starPage();else{paint();refresh()}}if(e.key===DKEY){loadFins();if(cur==='stars')starPage();else if(cur==='done')donePage();else{for(const u of new Set([...document.querySelectorAll('[data-tick]')].map(b=>b.dataset.tick)))if(fins.has(u)||document.querySelector('.fin'))paintFin(u);refresh()}}});
+addEventListener('storage',e=>{if(e.key===KK){const o=kids.now;loadKids();const n=kids.now;kids.now=o;asking=false;drawKids();useKid(n);return}if(e.key===own1(KEY)){load();refresh()}if(e.key===own1(SKEY)){loadStars();if(cur==='stars')starPage();else{paint();refresh()}}if(e.key===own1(DKEY)){loadFins();if(cur==='stars')starPage();else if(cur==='done')donePage();else{document.querySelectorAll('[data-tick]').forEach(paintOne);refresh()}}});
+// ---- 換孩子、設定幾個孩子 ----
+let asking=false;const mem={};
+const hasMarks=i=>[KEY,SKEY,DKEY].some(b=>{try{const x=localStorage.getItem(own1(b,i));return !!x&&x!=='[]'&&x!=='{"f":[],"l":{}}'}catch(e){return false}});
+function useKid(i){if(i!==kids.now){mem[kids.now]={my,stars,fins};kids.now=i;gone.clear();undo=null;const m=mem[i]||{};
+  my=!saved&&m.my||{f:[],l:{}};stars=!kept&&m.stars||new Map();fins=!wrote&&m.fins||new Map();if(saved)load();if(kept)loadStars();if(wrote)loadFins()}
+ for(const b of document.querySelectorAll('[data-kid]'))b.setAttribute('aria-pressed',+b.dataset.kid===i);
+ if(cur==='stars')starPage();else if(cur==='done')donePage();else{paint();document.querySelectorAll('[data-tick]').forEach(paintOne);refresh()}}
+function drawKids(){const el=$('kids'),n=kids.n,set=asking||!n&&saved;el.className=!set&&n>1?'on':'';
+ el.innerHTML=!set?(n>1?`<div class="w">${tabs()}<button class="link" data-kidset>設定</button></div>`:'')
+  :`<div class="w"><section class="ask"><h2>這台手機給幾個孩子用？</h2><div class="seg" role="group" aria-label="幾個孩子">${[1,2,3].map(x=>`<button data-kids="${x}" aria-pressed="${x===n}">${x} 個</button>`).join('')}</div>`
+  +(n>1?ORD.slice(0,n).map((o,i)=>`<label><span>${o}</span><input data-name="${i}" maxlength="6" autocomplete="off" placeholder="名字，不填也可以" value="${esc(kids.names[i])}"></label>`).join(''):'')
+  +`<p>${n>1?(hasMarks(0)?`原來標好的都在${esc(kidName(0))}那裡。`:'')+'名字只存在這台裝置。':'兩個以上，愛心、星星和看完日期會分開記。'}${ORD.map((o,i)=>i).filter(i=>i>=Math.max(n,1)&&hasMarks(i)).map(i=>`${esc(kidName(i))}的紀錄還留著，選回 ${i+1} 個就看得到。`).slice(-1).join('')}</p>`
+  +(n?'<button class="btn" data-kidok>好了</button>':'')+'</section></div>';
+ $('more1').innerHTML=!set&&n<2?'<button class="link" data-kidset style="margin:-6px 0 10px">不只一個孩子用？可以分開記</button>':''}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-kid],[data-kids],[data-kidset],[data-kidok]');if(!b)return;const d=b.dataset;
+ if(d.kid){const i=+d.kid;useKid(i);saveKids();document.querySelector(cur?`#one [data-kid="${i}"]`:`#kids [data-kid="${i}"]`)?.focus({preventScroll:true});return}
+ if(d.kids){const first=!kids.n;kids.n=+d.kids;asking=kids.n>1||!first;if(kids.now>=kids.n)useKid(0);saveKids();drawKids();if(!cur)home();document.querySelector('#kids [data-kids="'+kids.n+'"]')?.focus({preventScroll:true});return}
+ asking='kidset' in d;drawKids();if(!cur)home();if(asking)$('kids').scrollIntoView({block:'center'})});
+document.addEventListener('input',e=>{const i=e.target.dataset?.name;if(i!=null){kids.names[i]=e.target.value;saveKids()}});
 // ---- 加到手機桌面的步驟：先顯示這支手機的，按一下可以換 ----
 const os=k=>{for(const e of document.querySelectorAll('#add [data-os]'))e.setAttribute('aria-pressed',e.dataset.os===k);for(const e of document.querySelectorAll('#add [data-for]'))e.hidden=e.dataset.for!==k};
 for(const e of document.querySelectorAll('#add [data-os]'))e.onclick=()=>os(e.dataset.os);
@@ -365,7 +400,7 @@ function route(k){if(typeof k!=='string')k=location.hash.slice(1);const t=k==='s
  if(t==='stars'||t==='done'){(t==='done'?donePage:starPage)();scrollTo(0,0)}else if(t){one(t);st.s=V[t].exam?EXAM:V[t].pick?st.s:V[t].sub;keep();scrollTo(0,0)}else{$('one').innerHTML='';delete $('one').dataset.k;home();scrollTo(0,cur?pos:0)}
  cur=t}
 function start(d){try{Object.assign(st,JSON.parse(sessionStorage.getItem('jhv')||'{}'))}catch(e){}Object.assign(st,d||{});
- if(st.s!==EXAM&&!names.includes(st.s))st.s=names[0];$('q').value=st.q||'';route();goHome()}
+ if(st.s!==EXAM&&!names.includes(st.s))st.s=names[0];$('q').value=st.q||'';drawKids();route();goHome()}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();const k=a.getAttribute('href').slice(1),go=a.dataset.go;try{location.hash=k}catch(e){}setTimeout(()=>{route(k);if(go)find(k,go)},0)});
 const hot=window.claude&&window.claude.hot;
