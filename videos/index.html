@@ -95,7 +95,7 @@ summary h2,summary h3{flex:1}summary span{color:var(--dim);font-size:14px;flex:n
 .add{scroll-margin-top:72px;border:2px solid var(--ink);border-radius:12px;margin:0 0 18px;max-width:620px}.add>summary{padding:9px 14px 9px 10px;min-height:64px}.add>summary::before{order:3;margin-right:3px}
 .add img{width:46px;height:46px;border-radius:11px;flex:none}.add summary b{flex:1;font-size:17px;line-height:1.3}.add summary small{display:block;font-size:14px;font-weight:400;color:var(--dim)}
 .add .in{padding:2px 14px 14px}.add .in>*{margin:0 0 10px}.add ol{padding-left:1.5em}.add li{margin-bottom:6px}.add li svg{width:18px;height:18px;vertical-align:-3px;margin-left:3px}.add .dim{color:var(--dim);font-size:15px}
-.tell{margin:4px 0 0;font-size:14px;color:var(--dim)}.tell button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--link);font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.tell{flex-basis:100%;margin:0;font-size:14px;color:var(--dim)}.tell button{min-height:44px;padding:0 8px;border:0;background:none;color:var(--link);font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border:0;border-radius:10px;background:var(--link);color:#fff;font-weight:700;text-decoration:none}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}.seg button{min-height:44px;border:2px solid var(--line);border-radius:10px;background:none;font-weight:700}.seg button[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}
 #kids.on{position:sticky;top:0;z-index:2;background:var(--bg);padding:6px 0;margin-bottom:8px}#kids.on .w{display:flex;gap:6px}
@@ -181,7 +181,7 @@ footer{color:var(--dim);font-size:14px;padding:22px 0 40px}footer p{max-width:70
 <li><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="15" cy="20" r="11" fill="#f3b61f"/><circle cx="30" cy="25" r="11" fill="#6a4a9c"/><circle cx="11.5" cy="18.5" r="1.5"/><circle cx="18" cy="18.5" r="1.5"/><path d="M12 23q2.7 2.4 5.4 0" fill="none" stroke="#1a1c22" stroke-width="1.7" stroke-linecap="round"/><circle cx="27" cy="23.5" r="1.5" fill="#fff"/><circle cx="33.5" cy="23.5" r="1.5" fill="#fff"/><path d="M27.5 28q2.7 2.4 5.4 0" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"/></svg><div><b>兩、三個學生一起用</b>在「這台手機給幾個學生用？」選 2 個或 3 個，每個人分開記，按「第一位」「第二位」就換人。名字、年級和段考日期也可以填，都在首頁的「設定」。</div></li>
 <li class="mad"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="11" y="3" width="22" height="38" rx="5" fill="#1a1c22"/><rect x="13.5" y="8" width="17" height="27" rx="1.5" fill="#fff"/><path d="M22 14v13m-6.5-6.5h13" stroke="#a8480d" stroke-width="3.2" stroke-linecap="round"/></svg><div><b>放到手機桌面</b>點開首頁的「放到手機桌面，像 App 一樣打開」。Android 按一下再按「安裝」，iPhone 照著步驟做。</div></li>
 <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M18 4q1.6 9.4 11 11-9.4 1.6-11 11-1.6-9.4-11-11 9.4-1.6 11-11z" fill="#6a4a9c"/><path d="M7 19q.8 4.2 5 5-4.2.8-5 5-.8-4.2-5-5 4.2-.8 5-5z" fill="#f3b61f"/></svg><div><b>想看的課這裡沒有</b>按首頁的「許願區」，寫下老師或課程的名字就可以，不用登入。</div></li>
-<li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 29V4" stroke="#2f4858" stroke-width="2.6" stroke-linecap="round"/><path d="M8 5q6-3 10 0t9 0v12q-5 3-9 0t-10 0z" fill="#e2562f"/></svg><div><b>影片打不開，或放錯年級</b>點過那支影片再回來，那一頁的「上次看到」底下有一行小字，按一下就能告訴我們。</div></li>
+<li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 29V4" stroke="#2f4858" stroke-width="2.6" stroke-linecap="round"/><path d="M8 5q6-3 10 0t9 0v12q-5 3-9 0t-10 0z" fill="#e2562f"/></svg><div><b>影片打不開，或放錯年級</b>點過那支影片再回來，它下面會有一行小字，按一下就能告訴我們。</div></li>
 </ul>
 <p class="tip">最上面有紅色的「直播預告」在跑，就是有老師要直播，按一下就能去看。最近加了什麼，點開「更新區」就知道。</p>
 <div class="rem"><b>有一件事要記得</b><p>愛心、星星、看完的日期、努力值和書房，只存在這台手機的這個網址裡。換手機、換網址，都不會自己跟過去。</p><p>所以標了很多以後，到「設定」的「備份和換手機」，按「複製備份」，貼到備忘錄留著。換了新手機，再到「設定」最下面貼上，按「看看裡面有什麼」，再按「放進來」。新手機看得到了，舊的再收起來喔。</p></div>
@@ -474,14 +474,15 @@ function toGrade(k,move){const g=gradeOf(opt);for(const e of document.querySelec
 // ---- 這一頁的愛心、「上次看到」和那一支的記號 ----
 let fillSec;
 function mark(){const k=onePage(),x=k&&lastOf(k);for(const e of document.querySelectorAll('#secs .here'))e.classList.remove('here');
- if(x)for(const a of document.querySelectorAll('#secs a[target]'))if(un(a.getAttribute('href'))===x.u)a.closest('li')?.classList.add('here')}
+ if(x)for(const a of document.querySelectorAll('#secs a[target]'))if(un(a.getAttribute('href'))===x.u){const l=a.closest('li');if(l){l.classList.add('here');if(TELL&&!l.querySelector('.tell'))l.insertAdjacentHTML('beforeend',tellBox())}}
+ for(const e of document.querySelectorAll('#secs li:not(.here)>.tell'))e.remove()}
 const onePage=()=>$('one').dataset.k||'';
 const cnt5=()=>{const e=document.querySelector('#one .cnt');if(e){e.hidden=!stars.size;e.textContent=`★ 這次段考 ${stars.size}`}};
 function state(k){$('one').dataset.k=k;cnt5();toGrade(k);const b=document.querySelector('#one .keep'),x=lastOf(k),on=my.f.includes(k);
  if(b){b.setAttribute('aria-pressed',on);b.lastElementChild.textContent=on?`已收在${whose()}${V[k].sub}收藏`:'收藏這位老師'}
- $('cont').innerHTML=x?`<a class="mine" style="margin:14px 0 0" href="#${k}" data-go="${esc(x.u)}"><span><b>上次看到</b><i>${esc(x.n)}</i><small>${esc(x.p||'')}</small></span></a>`+tellBox():'';mark();tally()}
-// 影片打不開或放錯：只在 App 版（TELL=1，build_app.py 改的），問的是上面「上次看到」那一支；送出在 build_app.py 的 jhv-bad
-const TELL=1,tellIn='<button data-tell="">這支打不開，或放錯年級？</button>',tellBox=()=>TELL?`<p class="tell" aria-live="polite">${tellIn}</p>`:'';
+ $('cont').innerHTML=x?`<a class="mine" style="margin:14px 0 0" href="#${k}" data-go="${esc(x.u)}"><span><b>上次看到</b><i>${esc(x.n)}</i><small>${esc(x.p||'')}</small></span></a>`:'';mark();tally()}
+// 影片打不開或放錯：只在 App 版（TELL=1，build_app.py 改的），放在「上次看到這裡」那一支的下面，看完影片回來就在眼前；送出在 build_app.py 的 jhv-bad
+const TELL=1,tellIn='<button data-tell="">這支打不開，或放錯年級？</button>',tellBox=()=>`<p class="tell" aria-live="polite">${tellIn}</p>`;
 function tell(b){const p=b.closest('.tell'),y=b.dataset.tell,x=lastOf(onePage());if(!x)return;
  if(y==='')p.innerHTML='是哪一種？<button data-tell="1">打不開</button><button data-tell="2">放錯年級或單元</button><button data-tell="0">沒事</button>';
  else if(y==='0')p.innerHTML=tellIn;
