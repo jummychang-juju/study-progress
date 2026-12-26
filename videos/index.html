@@ -703,7 +703,10 @@ function bring(){let t=brought,B;brought='';if(!t)return;const say=(b,x)=>yay(`<
  const L=inBak(B);if(!L.some(i=>news1(B.kids[i],readKid(i))))return;
  if(!hasAny()){try{putIn(B,Object.fromEntries(L.map(i=>[i,i])))}catch(e){return say('標過的沒有帶過來','這台手機放不下了。')}
   drawKids();home();return say('標過的都帶過來了',L.map(i=>(L.length>1?ORD[i]+'：':'')+sum(B.kids[i])).join('；')+(L.length>1?'。名字要到「設定」再打一次。':''))}
- try{location.hash='set'}catch(e){}route('set');$('bak').value=t;lookBak();$('bakout').insertAdjacentHTML('afterbegin','<p><b>這是從舊的那一頁帶過來的，看過再按「放進來」。</b></p>');$('bakout').scrollIntoView({block:'center'})}
+ try{location.hash='set'}catch(e){}route('set');$('bak').value=t;lookBak();
+ // 沒有名字可以對，先選同一個位置（第一位放第一位），要換再自己選
+ {const S=[...document.querySelectorAll('#bakout [data-to]')];for(const x of S)if(x.value==='-1'&&!S.some(y=>y.value===x.dataset.to))x.value=x.dataset.to}
+ $('bakout').insertAdjacentHTML('afterbegin','<p><b>這是從舊的那一頁帶過來的，看過再按「放進來」。</b></p>');$('bakout').scrollIntoView({block:'center'})}
 // iPhone 桌面的圖示跟瀏覽器分開存，標過東西的人先複製備份
 if($('iosb')){const f=()=>{$('iosb').hidden=!hasAny()};f();$('add').addEventListener('toggle',f);$('iosc').onclick=async()=>{const b=$('iosc');try{await navigator.clipboard.writeText(backup());b.textContent='✓ 已複製';setTimeout(()=>{b.textContent='複製備份'},4000)}catch(e){try{location.hash='set'}catch(x){}route('set')}}}
 const load0=()=>{my={f:[],l:{}};stars=new Map();fins=new Map();opt={};room=new Map();load();loadStars();loadFins();loadOpt();loadRoom();gone.clear();undo=null};
