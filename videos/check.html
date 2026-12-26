@@ -6,5 +6,7 @@ const end=+M[2]?Math.min(ids.length,S.i+ +M[2]):ids.length,url=u=>u[0]==='p'?'ht
 const show=t=>{o.textContent=t+' '+S.i+'/'+ids.length+' 正常 '+S.ok+' 可疑 '+Object.keys(S.bad).length+'\n'+JSON.stringify(S.bad)};
 const one={o:async u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(url(u)),{credentials:'omit',signal:c.signal});return r.ok?0:r.status}catch(e){return e.name==='AbortError'?'慢':'x'}finally{clearTimeout(t)}},
 t:u=>new Promise(r=>{const g=new Image(),t=setTimeout(()=>r('慢'),15000);g.onload=()=>{clearTimeout(t);r(g.naturalWidth>120?0:'小')};g.onerror=()=>{clearTimeout(t);r('x')};g.src='https://i.ytimg.com/vi/'+u.slice(2)+'/mqdefault.jpg'})}[M[1]];
-let odd=0,stop='';const live=new Set();while(S.i<end&&!stop){const u=ids[S.i++],p=one(u).then(v=>{if(v===0){S.ok++;odd=0}else{S.bad[u]=v;if(v===429||++odd>=(M[1]==='o'?12:40))stop='停下來 '+v}}).then(()=>live.delete(p));live.add(p);if(live.size>=4)await Promise.race(live);if(S.i%20===0){localStorage.setItem(key,JSON.stringify(S));show('查')}await w(gap)}
+// 先拿一個不存在的編號試，它要說壞掉，不然這個方法今天不能信
+const fake=await one('w:AAAAAAAAAAA');if(fake===0){o.textContent='對照不對，不要用';return}
+show('對照 '+fake+' 開始');let odd=0,stop='';const live=new Set();while(S.i<end&&!stop){const u=ids[S.i++],p=one(u).then(v=>{if(v===0){S.ok++;odd=0}else{S.bad[u]=v;if(v===429||++odd>=(M[1]==='o'?12:40))stop='停下來 '+v}}).then(()=>live.delete(p));live.add(p);if(live.size>=4)await Promise.race(live);if(S.i%20===0){localStorage.setItem(key,JSON.stringify(S));if(S.i%400===0)show('查')}await w(gap)}
 await Promise.all(live);localStorage.setItem(key,JSON.stringify(S));show(stop||'做完這一段')})()</script></body></html>
