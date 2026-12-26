@@ -598,10 +598,10 @@ os(/Android/i.test(navigator.userAgent)?'and':'ios');
 function keep(){try{sessionStorage.setItem('jhv',JSON.stringify(st))}catch(e){}}
 let pos=0,cur,goto=false;
 function route(k){if(typeof k!=='string')k=location.hash.slice(1);const t=k==='stars'||k==='done'||k==='set'||k==='text'||has(k)?k:null;
- if(k==='exam'){st.s=EXAM;keep();try{history.replaceState(null,'','#')}catch(e){}$('home').hidden=false;$('one').hidden=true;$('one').innerHTML='';delete $('one').dataset.k;cur=null;home();$('shelf').scrollIntoView();return}
+ if(k==='exam'){st.s=EXAM;keep();try{history.replaceState(null,'','#')}catch(e){}$('home').hidden=false;$('wish').hidden=false;$('one').hidden=true;$('one').innerHTML='';delete $('one').dataset.k;cur=null;home();$('shelf').scrollIntoView();return}
  if(t===cur)return;
  if(!cur&&t)pos=scrollY;
- $('home').hidden=!!t;$('one').hidden=!t;
+ $('home').hidden=!!t;$('one').hidden=!t;$('wish').hidden=t==='text';
  if(t==='stars'||t==='done'||t==='set'||t==='text'){(t==='done'?donePage:t==='set'?setPage:t==='text'?textPage:starPage)();scrollTo(0,0)}else if(t){one(t);st.s=V[t].exam?EXAM:V[t].pick?st.s:V[t].sub;keep();scrollTo(0,0);if(!goto)toGrade(t,1)}else{$('one').innerHTML='';delete $('one').dataset.k;if(cur==='set'){asking=false;drawKids()}home();scrollTo(0,cur?pos:0)}
  cur=t}
 function start(d){try{Object.assign(st,JSON.parse(sessionStorage.getItem('jhv')||'{}'))}catch(e){}Object.assign(st,d||{});
