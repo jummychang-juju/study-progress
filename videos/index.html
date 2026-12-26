@@ -133,6 +133,7 @@ a.link{display:inline-flex;align-items:center}
 .lvall>summary{min-height:48px;color:var(--link);font-weight:700}.lv{display:grid;gap:6px;max-width:620px}.lv li{display:flex;align-items:center;gap:12px;background:var(--soft);border-radius:12px;padding:6px 14px 6px 8px}.lv li svg{width:48px;height:48px;flex:none}.lv li>span{flex:1}.lv b{display:block;line-height:1.35}.lv small{color:var(--dim);font-size:14px}.lv .no svg{opacity:.35;filter:grayscale(1)}.lv .no b{color:var(--dim)}.lv .now{background:#e4f3e6;box-shadow:inset 0 0 0 2px #2f8f4e}.lv em{font-style:normal;font-size:13px;font-weight:700;background:#2f8f4e;color:#fff;border-radius:6px;padding:2px 7px;flex:none}
 #yay{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;justify-content:center;pointer-events:none}#yay>div{position:relative;display:flex;align-items:center;gap:12px;width:100%;max-width:460px;background:#fff;border:2px solid #2f8f4e;border-radius:16px;box-shadow:0 6px 22px #0004;padding:10px 14px 10px 10px}#yay svg{flex:none;width:54px;height:54px}#yay span{flex:1;line-height:1.45}#yay b{display:block;color:#1f6e39}#yay .up{background:#fff8dc;border-color:#e0a100}#yay .up svg{width:78px;height:78px}#yay .up b{color:#7a5600;font-size:18px}#yay .off{border-color:var(--line)}#yay .off b{color:var(--ink)}
 #yay i{flex:none;width:34px;height:50px;border-radius:4px 6px 6px 4px;box-shadow:inset 5px 0 0 #0003,inset 0 -6px 0 #fff}
+.vis{margin:-8px 0 2px;min-height:20px;font-size:13px;line-height:20px;color:var(--dim);text-align:right}.tops{max-width:620px;margin:0 0 14px}.tops h2{font-size:15px;margin:0 0 6px}.tops div{display:flex;flex-wrap:wrap;gap:8px}.tops a{display:flex;align-items:center;min-height:44px;padding:4px 14px;border:1px solid var(--line);border-radius:22px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}.tops small{font-weight:400;color:var(--dim);margin-left:6px}
 .news{max-width:620px;margin:-6px 0 4px;font-size:15px}.news summary{min-height:44px;color:var(--link);font-weight:700}.news summary span{flex:1;font-size:14px;font-weight:400}.news li{display:flex;gap:10px;line-height:1.5;padding:6px 0;border-top:1px solid var(--line)}.news li b{flex:none;width:2.9em}.news li span{flex:1}.news em{font-style:normal;font-size:13px;font-weight:700;color:#1f6e39;margin-right:6px}.news em.v{display:inline;border:0;color:#a8480d}.news ul{padding-bottom:8px}
 footer{color:var(--dim);font-size:14px;padding:22px 0 40px}footer p{max-width:70ch;margin-bottom:6px}
 @media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
@@ -151,6 +152,7 @@ footer{color:var(--dim);font-size:14px;padding:22px 0 40px}footer p{max-width:70
 <main id="home">
 <section class="live" id="live" aria-label="直播預告" hidden></section>
 <div class="w top">
+<p class="vis" id="vis"></p>
 <h1>國中課程線上影片合輯</h1>
 <details class="man" id="man"><summary><svg aria-hidden="true"><use href="#bky"/></svg><h2 class="t">第一次使用，請看我</h2></summary><div class="in">
 <p class="yo"><svg aria-hidden="true"><use href="#bky"/></svg><span>嗨，我是小書！這一頁不用登入，也不用付錢。跟我走三步，你就會了。</span></p>
@@ -184,7 +186,7 @@ footer{color:var(--dim);font-size:14px;padding:22px 0 40px}footer p{max-width:70
 </div></details>
 <details class="hey hi1"><summary><h2 class="t">給正在努力的你</h2></summary><p>一個觀念卡住了，換一位老師講，也許就懂了。不用一次看完，今天先挑一支，弄懂一個地方就很好。累了就休息，明天再繼續。我們一起加油！</p><p class="by"><span>衛道多元入學「衛了孩子」</span><span>line群組管理員 啾咪Jummy</span></p></details>
 <p class="lead">53 份清單，9,200 多支影片，先選科目再選老師。</p>
-<details class="news"><summary>更新區<span>最近一次 12/26</span></summary><ul><li><b>12/26</b><span><em class="v">新影片</em>加上米蘭老師（自然）650 支、洪浩社會 110 支，港港社會補了 1 支。</span></li><li><b>12/26</b><span><em>新功能</em>播放清單改成看完一支按一次，例如 3/21，不會按一下就整份看完。</span></li><li><b>12/26</b><span><em>新功能</em>看完影片會得到努力值，小種子一小級一小級長成森林，也能到書房換書。設定頁可以設段考日期。</span></li><li><b>12/26</b><span><em>新功能</em>首頁多了文字解題區和許願區。</span></li><li><b>12/25</b><span><em class="v">新影片</em>加上 21 份清單，英文最多，還有均一、柳吟文教、陳遠社會。</span></li><li><b>12/25</b><span><em>新功能</em>愛心、星星、看完打勾、段考倒數、備份，最多三位學生分開記。</span></li></ul></details>
+<details class="news"><summary>更新區<span>最近一次 12/26</span></summary><ul><li><b>12/26</b><span><em>新功能</em>App 版首頁右上角看得到累積人次。同一台手機一天只算一次。</span></li><li><b>12/26</b><span><em class="v">新影片</em>加上米蘭老師（自然）650 支、洪浩社會 110 支，港港社會補了 1 支。</span></li><li><b>12/26</b><span><em>新功能</em>播放清單改成看完一支按一次，例如 3/21，不會按一下就整份看完。</span></li><li><b>12/26</b><span><em>新功能</em>看完影片會得到努力值，小種子一小級一小級長成森林，也能到書房換書。設定頁可以設段考日期。</span></li><li><b>12/26</b><span><em>新功能</em>首頁多了文字解題區和許願區。</span></li><li><b>12/25</b><span><em class="v">新影片</em>加上 21 份清單，英文最多，還有均一、柳吟文教、陳遠社會。</span></li></ul></details>
 <div class="find"><input id="q" type="search" enterkeyhint="search" autocomplete="off" aria-label="搜尋所有影片" placeholder="搜尋單元或老師，例如 國二下 浮力"><button id="qx" aria-label="清除搜尋" hidden>×</button></div>
 <div id="qlen"></div>
 </div>
@@ -590,7 +592,9 @@ document.addEventListener('click',e=>{
   if(!cur){const n=[...document.querySelectorAll('#list [data-fav]')].find(x=>x.dataset.fav===k&&!x.closest('.fav'));if(n){if(!top)scrollBy(0,n.getBoundingClientRect().top-y);n.focus({preventScroll:true})}}return}
  const a=e.target.closest('a[target]');if(!a)return;
  const k=a.closest('[data-k]')?.dataset.k,u=un(a.getAttribute('href')),w=k&&has(k)&&!a.closest('.hero')&&where(k,u);
- if(w){save(m=>{m.l[k]={u,n:w.n,p:w.p,t:Date.now()}});setTimeout(refresh,0)}});
+ if(w){save(m=>{m.l[k]={u,n:w.n,p:w.p,t:Date.now()}});setTimeout(refresh,0);
+  // App 版會聽這個，幫那份清單的點擊數加 1（build_app.py）；會考專區的影片算在它原來那份清單
+  dispatchEvent(new CustomEvent('jhv-open',{detail:{u,k:()=>V[k].exam?index().find(x=>x.l[1]===u)?.k:k}}))}});
 addEventListener('storage',e=>{if(e.key===KK){const o=kids.now;loadKids();const n=kids.now;kids.now=o;asking=false;drawKids();useKid(n);return}if(cur==='set'){if(e.key&&e.key.startsWith('jhv-')){load();loadStars();loadFins();loadOpt();loadRoom();exams()}return}if(e.key===own1(RKEY)){loadRoom();if(cur==='room')roomPage();else refresh()}if(e.key===own1(OKEY)){loadOpt();if(cur==='stars')exam();else refresh()}if(e.key===own1(KEY)){load();refresh()}if(e.key===own1(SKEY)){loadStars();if(cur==='stars')starPage();else{paint();refresh()}}if(e.key===own1(DKEY)){loadFins();if(cur==='effort')effPage();else if(cur==='room')roomPage();else if(cur==='stars')starPage();else if(cur==='done')donePage();else{document.querySelectorAll('[data-tick]').forEach(paintOne);refresh()}}});
 // ---- 換學生、設定幾個學生 ----
 let asking=false;const mem={};
@@ -710,6 +714,16 @@ if(hot&&hot.snapshot)hot.snapshot(()=>({s:st.s,q:st.q}));
 if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
 }
 </script>
+<script>(()=>{const B='https://abacus.jasoncameron.dev/',real=location.hostname==='jummychang-juju.github.io'&&!/[?&]t=/.test(location.search),N='jhv-study-progress'+(real?'':'-test'),K=real?'jhv-cnt':'jhv-cnt-test',el=document.getElementById('vis');
+const day=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const read=()=>{try{const m=JSON.parse(localStorage.getItem(K));if(m&&m.d===day()&&Array.isArray(m.c))return m}catch(e){}return{d:day(),v:0,c:[]}};
+const keep=m=>{try{const s=JSON.stringify(m);localStorage.setItem(K,s);return localStorage.getItem(K)===s}catch(e){return false}};
+const go=(p,o)=>fetch(B+p,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',...o});
+const visit=()=>{const m=read();let hit=!m.v;if(hit){m.v=1;hit=keep(m)}const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+go((hit?'hit/':'get/')+N+'/visit',{signal:c.signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{if(Number.isInteger(j.value)&&j.value>0)el.textContent='累積 '+j.value.toLocaleString('en-US')+' 人次'})
+.catch(e=>{if(hit&&e.name!=='AbortError'){const n=read();n.v=0;keep(n)}}).then(()=>clearTimeout(t))};
+visit();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!read().v)visit()});
+addEventListener('jhv-open',e=>{try{const m=read(),u=e.detail.u;if(m.c.includes(u))return;const k=e.detail.k();if(!k)return;m.c.push(u);if(keep(m))go('hit/'+N+'/c-'+k,{mode:'no-cors',keepalive:true}).catch(()=>{})}catch(x){}})})()</script>
 <script>(()=>{const at=Date.parse(document.lastModified),S=sessionStorage,Q=(s,r=document)=>[...r.querySelectorAll(s)],T=e=>e.firstElementChild.textContent;let t=0,busy=0;
 const put=()=>S.setItem('jhv-back',JSON.stringify({h:location.hash,y:scrollY,o:Q('#secs .sec').filter(d=>d.open).map(d=>[T(d),Q('.sub',d).filter(x=>x.open).map(T)]),q:document.getElementById('q1')?.value||''}));
 const check=()=>{if(busy)return;busy=1;fetch(location.pathname,{method:'HEAD',cache:'no-store'}).then(r=>{const m=Date.parse(r.headers.get('last-modified'));
