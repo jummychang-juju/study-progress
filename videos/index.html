@@ -753,7 +753,7 @@ os(/Android/i.test(navigator.userAgent)?'and':'ios');
 {const g=give('學生').replace(/<[^>]*>/g,'');if(g)$('mgive').textContent=`按「${g}」，選要傳的人。也可以按「複製清單」，貼到 LINE`;$('mok').onclick=()=>{$('man').open=false;$('shelf').scrollIntoView()}}
 // ---- 照課本章節找影片（使用者 12/26 起要的）：版本 × 冊次一張表，勾章節，照老師分組。資料在 ch-<科>.json，打開這一頁才讀，chapters.py 產生 ----
 // 勾過的範圍和自己拿掉的星星存在 jhv-pick（第二、三位加 -2、-3）：at 上次選的科目版本冊次、sel 每個範圍勾了哪些、off 拿掉後不再自動打星的。愛心和星星用原來的，星星多記 a＝哪個範圍自動打的
-const PKEY='jhv-pick',CHV='8c6623d177',CS=[['國文','zh','zh'],['英文','en','en'],['數學','math','math'],['自然','sci','sci'],['歷史','his','soc'],['地理','geo','soc'],['公民','civ','soc']],CP=['翰林','康軒','南一'],CV={'7上':'國一上','7下':'國一下','8上':'國二上','8下':'國二下','9上':'國三上','9下':'國三下'};
+const PKEY='jhv-pick',CHV='7458e89113',CS=[['國文','zh','zh'],['英文','en','en'],['數學','math','math'],['自然','sci','sci'],['歷史','his','soc'],['地理','geo','soc'],['公民','civ','soc']],CP=['翰林','康軒','南一'],CV={'7上':'國一上','7下':'國一下','8上':'國二上','8下':'國二下','9上':'國三上','9下':'國三下'};
 const CD={},chRec=new Map();let ca={s:0,p:0,v:'7上'},cp={at:null,sel:{},off:[]},con1=new Set(),chDraw=null,chTurn=0;
 function loadPick(){let o=null;try{o=JSON.parse(localStorage.getItem(own1(PKEY))||'null')}catch(e){}if(!o||typeof o!=='object')o=saved?{}:cp;
  const L=x=>Array.isArray(x)?x:[];cp={at:L(o.at).length===3?o.at:null,sel:{},off:L(o.off).filter(x=>typeof x==='string')};for(const k in o.sel&&typeof o.sel==='object'?o.sel:{})if(L(o.sel[k]).length)cp.sel[k]=o.sel[k].map(String)}
